@@ -1,0 +1,381 @@
+{
+  "Agapiou18": {
+    "title": "Sparsity-promoting and edge-preserving maximum a posteriori estimators in non-parametric Bayesian inverse problems",
+    "year": 2018,
+    "authors": [
+      "Sergios Agapiou",
+      "Martin Burger",
+      "Masoumeh Dashti",
+      "Tapio Helin"
+    ],
+    "venue": "Inverse Problems",
+    "volume": "34",
+    "issue": "4",
+    "first_page": "045002",
+    "last_page": "045002",
+    "doi": "10.1088/1361-6420/aaacac"
+  },
+  "Ayanbayev22": {
+    "title": "Γ-convergence of Onsager–Machlup functionals: II. Infinite product measures on Banach spaces",
+    "year": 2021,
+    "authors": [
+      "Birzhan Ayanbayev",
+      "Ilja Klebanov",
+      "Han Cheng Lie",
+      "T. J. Sullivan"
+    ],
+    "venue": "Inverse Problems",
+    "volume": "38",
+    "issue": "2",
+    "first_page": "025006",
+    "last_page": "025006",
+    "doi": "10.1088/1361-6420/ac3f82"
+  },
+  "BakryEmery85": {
+    "title": "Diffusions hypercontractives",
+    "year": 1985,
+    "authors": [
+      "Dominique Bakry",
+      "Michel Émery"
+    ],
+    "venue": "Lecture Notes in Mathematics",
+    "volume": null,
+    "issue": null,
+    "first_page": "177",
+    "last_page": "206",
+    "doi": "10.1007/bfb0075847"
+  },
+  "BarashkovGubinelli20": {
+    "title": "A variational method for Phi^4_3",
+    "year": 2020,
+    "authors": [
+      "Nikolay Barashkov",
+      "Massimiliano Gubinelli"
+    ],
+    "venue": "Duke Mathematical Journal",
+    "volume": "169",
+    "issue": "17",
+    "first_page": "3339",
+    "last_page": "3415",
+    "doi": "10.1215/00127094-2020-0029"
+  },
+  "BauerschmidtDagallier24": {
+    "title": "Log-Sobolev inequality for the phi^4_2 and phi^4_3 measures",
+    "year": 2024,
+    "authors": [
+      "Roland Bauerschmidt",
+      "Benoit Dagallier"
+    ],
+    "venue": "Communications on Pure and Applied Mathematics",
+    "volume": "77",
+    "issue": "5",
+    "first_page": "2579",
+    "last_page": "2612",
+    "doi": "10.1002/cpa.22173"
+  },
+  "Bogachev98": {
+    "title": "Gaussian Measures",
+    "year": 1998,
+    "authors": [
+      "Vladimir Igorevich Bogachev"
+    ],
+    "venue": "Mathematical Surveys and Monographs",
+    "volume": "62",
+    "issue": null,
+    "first_page": null,
+    "last_page": null,
+    "doi": "10.1090/surv/062"
+  },
+  "Borell75": {
+    "title": "The Brunn-Minkowski inequality in Gauss space",
+    "year": 1975,
+    "authors": [
+      "Christer Borell"
+    ],
+    "venue": "Inventiones mathematicae",
+    "volume": "30",
+    "issue": "2",
+    "first_page": "207",
+    "last_page": "216",
+    "doi": "10.1007/bf01425510"
+  },
+  "BrydgesFrohlichSokal83": {
+    "title": "A new proof of the existence and nontriviality of the continuum ? 2 4 and ? 3 4 quantum field theories",
+    "year": 1983,
+    "authors": [
+      "David C. Brydges",
+      "J�rg Fr�hlich",
+      "Alan D. Sokal"
+    ],
+    "venue": "Communications in Mathematical Physics",
+    "volume": "91",
+    "issue": "2",
+    "first_page": "141",
+    "last_page": "186",
+    "doi": "10.1007/bf01211157"
+  },
+  "CatellierChouk18": {
+    "title": "Paracontrolled distributions and the 3-dimensional stochastic quantization equation",
+    "year": 2018,
+    "authors": [
+      "Rémi Catellier",
+      "Khalil Chouk"
+    ],
+    "venue": "The Annals of Probability",
+    "volume": "46",
+    "issue": "5",
+    "first_page": "2621",
+    "last_page": "2679",
+    "doi": "10.1214/17-aop1235"
+  },
+  "Dashti13": {
+    "title": "MAP estimators and their consistency in Bayesian nonparametric inverse problems",
+    "year": 2013,
+    "authors": [
+      "Masoumeh Dashti",
+      "Kody J. H. Law",
+      "Andrew M. Stuart",
+      "Jochen Voß"
+    ],
+    "venue": "Inverse Problems",
+    "volume": "29",
+    "issue": "9",
+    "first_page": "095017",
+    "last_page": "095017",
+    "doi": "10.1088/0266-5611/29/9/095017"
+  },
+  "DemboZeitouni91": {
+    "title": "Onsager-Machlup functionals and maximum a posteriori estimation for a class of non-gaussian random fields",
+    "year": 1991,
+    "authors": [
+      "Amir Dembo",
+      "Ofer Zeitouni"
+    ],
+    "venue": "Journal of Multivariate Analysis",
+    "volume": "36",
+    "issue": "2",
+    "first_page": "243",
+    "last_page": "262",
+    "doi": "10.1016/0047-259x(91)90060-f"
+  },
+  "DurrBach78": {
+    "title": "The Onsager-Machlup function as Lagrangian for the most probable path of a diffusion process",
+    "year": 1978,
+    "authors": [
+      "Detlef Dürr",
+      "Alexander Bach"
+    ],
+    "venue": "Communications in Mathematical Physics",
+    "volume": "60",
+    "issue": "2",
+    "first_page": "153",
+    "last_page": "170",
+    "doi": "10.1007/bf01609446"
+  },
+  "GasteratosSelk26": {
+    "title": "On the Onsager-Machlup Functional of the $$\\Phi ^4$$-Measure",
+    "year": 2026,
+    "authors": [
+      "Ioannis Gasteratos",
+      "Zachary Selk"
+    ],
+    "venue": "Journal of Statistical Physics",
+    "volume": "193",
+    "issue": "4",
+    "first_page": "45",
+    "last_page": null,
+    "doi": "10.1007/s10955-026-03602-5"
+  },
+  "GlimmJaffe73": {
+    "title": "Positivity of the ϕ34 Hamiltonian",
+    "year": 1973,
+    "authors": [
+      "James G. Glimm",
+      "Arthur M. Jaffe"
+    ],
+    "venue": "Fortschritte der Physik/Progress of Physics",
+    "volume": "21",
+    "issue": "7",
+    "first_page": "327",
+    "last_page": "376",
+    "doi": "10.1002/prop.19730210702"
+  },
+  "GlimmJaffe87": {
+    "title": "Quantum Physics: A Functional Integral Point of View",
+    "year": 1987,
+    "authors": [
+      "James G. Glimm",
+      "Arthur M. Jaffe"
+    ],
+    "venue": "Springer eBooks",
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null,
+    "doi": "10.1007/978-1-4612-4728-9"
+  },
+  "Gross75": {
+    "title": "Logarithmic Sobolev Inequalities",
+    "year": 1975,
+    "authors": [
+      "Leonard Gross"
+    ],
+    "venue": "American Journal of Mathematics",
+    "volume": "97",
+    "issue": "4",
+    "first_page": "1061",
+    "last_page": null,
+    "doi": "10.2307/2373688"
+  },
+  "GubinelliHofmanova21": {
+    "title": "A PDE Construction of the Euclidean $$\\Phi ^4_3$$ Quantum Field Theory",
+    "year": 2021,
+    "authors": [
+      "Massimiliano Gubinelli",
+      "Martina Hofmanová"
+    ],
+    "venue": "Communications in Mathematical Physics",
+    "volume": "384",
+    "issue": "1",
+    "first_page": "1",
+    "last_page": "75",
+    "doi": "10.1007/s00220-021-04022-0"
+  },
+  "Hairer14": {
+    "title": "A theory of regularity structures",
+    "year": 2014,
+    "authors": [
+      "Martin Hairer"
+    ],
+    "venue": "Inventiones mathematicae",
+    "volume": "198",
+    "issue": "2",
+    "first_page": "269",
+    "last_page": "504",
+    "doi": "10.1007/s00222-014-0505-4"
+  },
+  "HairerMatetski18": {
+    "title": "Discretisations of rough stochastic PDEs",
+    "year": 2018,
+    "authors": [
+      "Martin Hairer",
+      "Konstantin Matetski"
+    ],
+    "venue": "The Annals of Probability",
+    "volume": "46",
+    "issue": "3",
+    "first_page": "1651",
+    "last_page": "1709",
+    "doi": "10.1214/17-aop1212"
+  },
+  "HelinBurger15": {
+    "title": "Maximum a posteriori probability estimates in infinite-dimensional Bayesian inverse problems",
+    "year": 2015,
+    "authors": [
+      "Tapio Helin",
+      "Martin Burger"
+    ],
+    "venue": "Inverse Problems",
+    "volume": "31",
+    "issue": "8",
+    "first_page": "085009",
+    "last_page": "085009",
+    "doi": "10.1088/0266-5611/31/8/085009"
+  },
+  "Ledoux01": {
+    "title": "The Concentration of Measure Phenomenon",
+    "year": 2005,
+    "authors": [
+      "Michel Ledoux"
+    ],
+    "venue": "Mathematical Surveys and Monographs",
+    "volume": "89",
+    "issue": null,
+    "first_page": null,
+    "last_page": null,
+    "doi": "10.1090/surv/089"
+  },
+  "LiShao01": {
+    "title": "Gaussian processes: Inequalities, small ball probabilities and applications",
+    "year": 2001,
+    "authors": [
+      "W.V. Li",
+      "Qi-Man Shao"
+    ],
+    "venue": "Handbook of Statistics",
+    "volume": null,
+    "issue": null,
+    "first_page": "533",
+    "last_page": "597",
+    "doi": "10.1016/s0169-7161(01)19019-x"
+  },
+  "MourratWeber17": {
+    "title": "The Dynamic $${\\Phi^4_3}$$ Φ 3 4 Model Comes Down from Infinity",
+    "year": 2017,
+    "authors": [
+      "Jean-Christophe Mourrat",
+      "Hendrik Weber"
+    ],
+    "venue": "Communications in Mathematical Physics",
+    "volume": "356",
+    "issue": "3",
+    "first_page": "673",
+    "last_page": "753",
+    "doi": "10.1007/s00220-017-2997-4"
+  },
+  "OnsagerMachlup53": {
+    "title": "Fluctuations and Irreversible Processes",
+    "year": 1953,
+    "authors": [
+      "Lars Onsager",
+      "Stefan Machlup"
+    ],
+    "venue": "Physical Review",
+    "volume": "91",
+    "issue": "6",
+    "first_page": "1505",
+    "last_page": "1512",
+    "doi": "10.1103/physrev.91.1505"
+  },
+  "Shmalo26Phi4TV": {
+    "title": "Short-time smoothing for the stochastic quantisation of Phi^4_3 on the torus",
+    "year": 2026,
+    "authors": [
+      "Yitzchak Shmalo"
+    ],
+    "venue": "Zenodo",
+    "volume": null,
+    "issue": null,
+    "first_page": null,
+    "last_page": null,
+    "doi": "10.5281/zenodo.25694222"
+  },
+  "TakahashiWatanabe81": {
+    "title": "The probability functionals (Onsager-machlup functions) of diffusion processes",
+    "year": 1981,
+    "authors": [
+      "Yōichirō Takahashi",
+      "Satoshi Watanabe"
+    ],
+    "venue": "Lecture Notes in Mathematics",
+    "volume": null,
+    "issue": null,
+    "first_page": "433",
+    "last_page": "463",
+    "doi": "10.1007/bfb0088735"
+  },
+  "ZhuZhu18": {
+    "title": "Lattice approximation to the dynamical $\\Phi_{3}^{4}$ model",
+    "year": 2018,
+    "authors": [
+      "Rongchan Zhu",
+      "Xiangchan Zhu"
+    ],
+    "venue": "The Annals of Probability",
+    "volume": "46",
+    "issue": "1",
+    "first_page": "397",
+    "last_page": "455",
+    "doi": "10.1214/17-aop1188"
+  }
+}

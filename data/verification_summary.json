@@ -1,0 +1,66 @@
+{
+  "module1_obstruction_and_enlargement": {
+    "arb_a2_L_err": 1.9251032975612056e-119,
+    "arb_a2_D_err": 6.738986798037917e-120,
+    "arb_a2_cost_err": 7.386382894228589e-127,
+    "arb_a4_sextic_err": 1.1729423004954196e-117,
+    "arb_a4_L_err": 3.872591914849318e-120,
+    "arb_a4_D_err": 1.3554071701972614e-120,
+    "quad_a_count": 13,
+    "quad_max_homog_err": 7.66053886991358e-15,
+    "quad_max_exact_s0_err": 5.800266571321906e-15,
+    "exact_rational_D_gt_1p2606": true,
+    "exact_rational_lo_ratio": 1.003249,
+    "exact_rational_slack": 1.134e-05,
+    "max_likelihood_identity_err": 4.149569576838985e-12,
+    "elapsed_s": 0.233
+  },
+  "module2_calibration_lattice_and_transition": {
+    "explicit_L_bounds": {
+      "2": {
+        "L_power10": 37,
+        "margin_factor": 23.947
+      },
+      "3": {
+        "L_power10": 41,
+        "margin_factor": 32.557
+      },
+      "4": {
+        "L_power10": 45,
+        "margin_factor": 41.842
+      },
+      "8": {
+        "L_power10": 60,
+        "margin_factor": 10.467
+      },
+      "16": {
+        "L_power10": 92,
+        "margin_factor": 61.813
+      }
+    },
+    "cal_cases_checked": 12,
+    "cal_max_trace_residual": 5.562472140882568e-15,
+    "cal_max_entropy_identity_err": 7.800480261721532e-10,
+    "lattice_cases_checked": 12,
+    "lattice_max_cubic_err": 2.220446049250313e-16,
+    "lattice_max_beta_err": 1.6653345369377348e-16,
+    "lattice_max_det_deriv_err": 3.637978807091713e-12,
+    "arb_transition_pass": 36,
+    "arb_notrans_refutations": 36,
+    "elapsed_s": 0.696
+  },
+  "module3_signed_shell_and_rough_oscillation": {
+    "shell_cases_checked": 15,
+    "shell_max_inversion_err": 3.79585252119341e-13,
+    "increment_cases_checked": 9,
+    "increment_max_quad_err": 4.1389114358025836e-13,
+    "increment_n300_max_T2_gap": 0.005502,
+    "two_sign_trials": 1200,
+    "two_sign_union_passes": 1200,
+    "fixed_plus_failures": 512,
+    "fixed_minus_failures": 464,
+    "elapsed_s": 0.114
+  },
+  "total_elapsed_s": 2.691,
+  "figures_generated": 8
+}
