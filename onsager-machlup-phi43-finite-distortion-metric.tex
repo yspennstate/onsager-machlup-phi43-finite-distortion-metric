@@ -1,0 +1,713 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={Finite-Distortion Translation-Invariant Metrics for Three-Dimensional Phi4_3 Calibration: Constrained Obstructions and Gaussian Action Recovery},
+  pdfauthor={Yitzchak Shmalo}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\GS}{\mathrm{GS}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\bare}{\mathrm{bare}}
+\newcommand{\op}{\mathrm{op}}
+
+\title{Finite-Distortion Translation-Invariant Metrics for Three-Dimensional $\Phi^4_3$ Calibration: Constrained Obstructions and Gaussian Action Recovery}
+
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by Gasteratos and Selk (\emph{J.\ Stat.\ Phys.} 193, 45, 2026), who recovered the $\Phi^4_3$ action via joint small-radius, large-frequency limits and left open fixed-law recovery under alternative metrics, we prove four unconditional results on $\T^3$ in $H^{-\sigma}(\T^3)$ ($\sigma > 1/2$, $a = 2\sigma > 1$). First, for the Gaussian free field $\gamma$, requiring nonnegative renormalized square inside $B_r$ multiplies the negative log small-ball probability by $L_a$ ($L_2 = 4$ in $H^{-1}$; $L_4 = 9/4$ in $H^{-2}$ via sextic factorization), and for translation-invariant metrics whose balls satisfy a zero-deficit small-ball condition, ball enlargement forces distortion $D > 1.2606$ ($H^{-1}$) and $D > 3/2$ ($H^{-2}$) without convexity. Second, a radial signed multiplier uniquely solves the $\Phi^4_3$ trace-and-sunset calibration with linear determinant growth and dyadic mass $\beta = \ell_0 - m + o(1)$. Third, a complete invariant finite-distortion metric $D$ ($L = 10^{37}$ in $H^{-1}$) obeys a two-alternative ball inclusion whose transition test is necessary on $2\pi\Z^3$. Fourth, $D$ recovers the free Gaussian action on $H^1(\T^3)$ while oscillating between $0$ and $+\infty$ on a dense $G_\delta$ set outside $H^1(\T^3)$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The Onsager--Machlup functional \cite{OnsagerMachlup53,DurrBach78,TakahashiWatanabe81} characterizes the most probable configurations of an infinite-dimensional probability measure $\mu$ on a metric space $(X, d)$ via the small-radius limit of translated ball probability ratios,
+\[
+\lim_{r \downarrow 0} \frac{\mu(B_d(h, r))}{\mu(B_d(k, r))} = \exp\bigl(I(k) - I(h)\bigr),
+\]
+playing a central role in statistical physics, diffusion asymptotics, and nonparametric Bayesian maximum a posteriori estimation \cite{DemboZeitouni91,Dashti13,HelinBurger15,Agapiou18} (with $\Gamma$-convergence theory developed in \cite{Ayanbayev22}). While Gaussian measures obey the Cameron--Martin formula in every admissible norm \cite{Bogachev98,LiShao01}, interacting Euclidean quantum field theories in three dimensions---specifically the $\Phi^4_3$ measure on the unit three-torus $\T^3$, constructed via cluster expansions, stochastic quantization, and variational methods \cite{GlimmJaffe73,GlimmJaffe87,BrydgesFrohlichSokal83,Hairer14} and refined via paracontrolled distributions, lattice approximations, and PDE constructions \cite{MourratWeber17,CatellierChouk18,ZhuZhu18,GubinelliHofmanova21}---are mutually singular with respect to the Gaussian free field, owing to the cubic Wick renormalization and logarithmic mass counterterm. (A companion paper studies short-time total-variation smoothing of the dynamical $\Phi^4_3$ semigroup \cite{Shmalo26Phi4TV}.)
+
+Recently, Gasteratos and Selk \cite{GasteratosSelk26} studied the Onsager--Machlup functional of finite-volume $\Phi^4_d$ measures ($d = 1, 2, 3$). In three dimensions, they proved that under appropriate regularity conditions the $\Phi^4_3$ action is recovered through \emph{joint} small-radius, large-frequency limits (shrinking the ball radius simultaneously as the ultraviolet frequency cutoff tends to infinity), whereas for the fixed continuum law in ordinary Sobolev balls $B_r \subset H^{-\sigma}(\T^3)$ ($\sigma > 1/2$), conditioning the field to have small $H^{-\sigma}$ norm forces a large negative value of the renormalized integrated square $\int {:}u^2{:}$, causing translated ball ratios to diverge exponentially; they left open in Section~7 whether changing the ambient metric allows small-ball ratios of a \emph{fixed} law to recover the action without a joint ultraviolet limit.
+
+We establish four unconditional theorems developing the deterministic, spectral, and free-Gaussian architecture of the translation-invariant finite-distortion direction of \cite{GasteratosSelk26}, without assuming any unproved interacting-field hypotheses (extending the fixed-law recovery from the Gaussian free field $\gamma$ to the interacting $\Phi^4_3$ measure $\mu$ remains open; see \Cref{sec:open}):
+\begin{enumerate}
+\item \textbf{Constrained Gaussian exponents and nonconvex distortion obstructions (\Cref{thm:nonconvex_obstruction}):} For the centered three-dimensional Gaussian free field $\gamma$, requiring the renormalized integrated square $V = \int_{\T^3} {:}u^2{:}$ to be nonnegative inside an $H^{-\sigma}$ ball multiplies the leading negative log small-ball probability by $L_a = (J_{s_0}/J_0)^{(a+2)/(a-1)}$ ($a = 2\sigma > 1$). We evaluate $L_2 = 4$ ($H^{-1}$) and prove by exact sextic modulus-square factorization and contour integration that $L_4 = 9/4$ ($H^{-2}$). Without convexity, symmetry, or star-shapedness, Gaussian concentration coupled to high-frequency tail restoration forces any zero-deficit neighborhood family obeying ball enlargement to have bi-Lipschitz distortion strictly $D > 1.2606$ in $H^{-1}$ and $D > 3/2$ in $H^{-2}$.
+\item \textbf{Calibrated signed quadratic form and dyadic-grid mass cancellation (\Cref{thm:signed_profile}):} We construct an explicit radial Fourier multiplier $P(K, b) = K^{a+2} W f_b(q/K)$ combining a high low-frequency positive plateau/transition $g(x) = \zeta(x)e^{L\psi(x)}$ with a bounded negative reward band $-b x^{a+2}\varphi(x)$ on $(4, F)$, uniquely solving the $\Phi^4_3$ trace-and-sunset counterterm equation $3\lambda \tr(C - G) - 6\lambda^2(T(C) - T(G)) = \ell_0$. We prove $C^1$ existence, $K b'(K) \to 0$, linear determinant growth $D_L \ge cL/3$, exact dyadic log-determinant limits, and coarse-grid effective mass convergence $\beta = \ell_0 - m + o(1)$.
+\item \textbf{Complete finite-distortion translation-invariant metric and necessity of the transition test (\Cref{thm:metric_construction,prop:transition_refutation}):} Defining $D(x, y)$ as the infimum total price over finite step sums combining ordinary steps with calibrated signed steps satisfying a moving transition lower bound $U_t^\chi(z) > j_0 t^2$, we prove that $D$ is a complete, translation- and reflection-invariant metric satisfying $\|x - y\|/\sqrt{B_0} \le D(x, y) \le e^{L/2}\|x - y\|$, establish a deterministic two-alternative ball inclusion at explicit finite scale $L$, and prove that omitting the moving transition test falsifies the dominant-step inclusion on the actual discrete frequency lattice $2\pi\Z^3$. There remains a wide quantitative gap between the lower obstruction $D > 1.2606$ in $H^{-1}$ (for translation-invariant metrics whose balls satisfy the zero-deficit small-ball condition) and our explicit existence bound \eqref{eq:explicit_L}, which takes $L = 10^{37}$ in $H^{-1}$ (an upper distortion bound of order $e^{L/2} \approx e^{5 \times 10^{36}}$, and $L = 10^{45}$ in $H^{-2}$).
+\item \textbf{Free Gaussian action recovery and residual rough-center oscillation (\Cref{thm:free_and_rough}):} Using characteristic-function Fourier inversion and exact Gaussian determinants, we prove that the metric $D$ recovers the exact free Gaussian Onsager--Machlup action $\frac{1}{2}\langle h, Ah\rangle$ on all of $H^1(\T^3)$, with the second alternative in the ball inclusion exponentially negligible. Conversely, via threshold-increment scaling $e^{T/2}$ and a pointwise two-sign union covering $h + G_r(T) \subset B_D(h+v_r, r) \cup B_D(h-v_r, r)$, Baire category proves that on a dense $G_\delta$ set of rough centers outside $H^1(\T^3)$, the small-ball ratios oscillate with $\liminf = 0$ and $\limsup = +\infty$.
+\end{enumerate}
+
+Selected deterministic bounds, $120$-digit ARB evaluations, dual quadratures, 3D dyadic lattice modular cubic checks, a $240$-digit ARB scalar transition-margin model, Gamma shell inversions, and two-sign trials are checked numerically in instances by \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} in \Cref{sec:numerics}.
+
+\subsection{Function spaces, lattice models, and unconditional scope}\label{sec:setup}
+
+We work on the unit three-torus \leavevmode\phantomsection\label{nt:T3}$\T^3 = (\R/\Z)^3$ of volume~$1$, using real-valued fields with one real coordinate per real Fourier degree of freedom, momentum magnitude \leavevmode\phantomsection\label{nt:qmom}$q = 2\pi|k|$ ($k \in \Z^3$), and continuum torus density constant \leavevmode\phantomsection\label{nt:ctorus}$c := 1/(2\pi^2)$. Fix a Sobolev regularity index \leavevmode\phantomsection\label{nt:sigreg}$\sigma > 1/2$, set \leavevmode\phantomsection\label{nt:aexp}$a := 2\sigma > 1$ and scaling exponent \leavevmode\phantomsection\label{nt:dscale}$d := 2/(a - 1)$, and define the diagonal Sobolev weight \leavevmode\phantomsection\label{nt:Wdiag}$W(k) := q^{-a}$ for $k \neq 0$ (with $W(0) = 1$ when zero mode is included) and norm \leavevmode\phantomsection\label{nt:Wnorm}$\|u\|_W := \bigl(\sum W_i u_i^2\bigr)^{1/2}$ (written $\|u\|$ when unambiguous), with open ball \leavevmode\phantomsection\label{nt:Brball}$B_r := \{z : \|z\|_W < r\}$. We consider two standard conventions:
+\begin{itemize}[nosep]
+\item \emph{Full massive field:} \leavevmode\phantomsection\label{nt:Aop}$A := 1 - \Delta$ on $\T^3$, covariance \leavevmode\phantomsection\label{nt:Cop}$C := A^{-1}$, keeping the spatial average $X = \int u$.
+\item \emph{Mean-zero massless field:} delete the $k = 0$ mode and set $A := -\Delta$, $C := A^{-1}$ on mean-zero distributions.
+\end{itemize}
+On a periodic dyadic grid of side $n$, $-\Delta$ is replaced by the nearest-neighbor lattice Laplacian $A_n$ with symbol $4n^2 \sum_{j=1}^3 \sin^2(\pi k_j/n)$ on shortest Fourier representatives, with covariance $C_n = A_n^{-1}$ and Wick contraction $c_n = \tr\,C_n$. For even Fourier symbols $U, V, Z$, the cubic convolution sum is \leavevmode\phantomsection\label{nt:Ttriple}$T(U, V, Z) := \sum_{i+j+k=0} U_i V_j Z_k$ (modular addition on grids; $T(U) := T(U, U, U)$), with infinite differences always factored before summation. For coupling \leavevmode\phantomsection\label{nt:lamc}$\lambda > 0$ and finite mass parameter \leavevmode\phantomsection\label{nt:mfin}$m \in \R$, the lattice $\Phi^4_3$ laws have density proportional to
+\begin{equation}\label{eq:phi43_lattice}
+\exp\!\left\{-\frac{1}{2}\langle u, A_n u\rangle - \frac{\lambda}{4}\int (u^4 - 6c_n u^2 + 3c_n^2) - \frac{1}{2}\bigl(6\lambda^2 T(C_n) + m\bigr)\int u^2\right\},
+\end{equation}
+and the target Euclidean action on admissible $h \in H^1(\T^3)$ is
+\begin{equation}\label{eq:action_Sm}
+S_m(h) := \frac{1}{2}\langle h, A h\rangle + \frac{\lambda}{4}\int_{\T^3} h^4 + \frac{m}{2}\int_{\T^3} h^2.
+\end{equation}
+We write \leavevmode\phantomsection\label{nt:gammafree}$\gamma$ for the centered Gaussian free field of covariance $C = A^{-1}$ on $H^{-\sigma}$ (well-defined since $\tr(WC) < \infty$ for $a > 1$), and \leavevmode\phantomsection\label{nt:muint}$\mu$ for any weak limit in $H^{-\sigma}$ of the dyadic laws \eqref{eq:phi43_lattice}.
+
+\begin{remark}[Unconditional scope and relation to the interacting $\Phi^4_3$ measure]\label{rem:cond_ledger}
+All results in \Cref{thm:nonconvex_obstruction,thm:signed_profile,thm:metric_construction,thm:free_and_rough} and \Cref{prop:transition_refutation} are \emph{unconditional}: the arguments use only deterministic spectral analysis, exact dyadic-lattice algebra and determinants, and properties of the centered three-dimensional Gaussian free field $\gamma$. The calibration equation \eqref{eq:calib_eq} and coarse-grid mass cancellation $\beta = \ell_0 - m + o(1)$ in \Cref{thm:signed_profile} are specifically engineered to cancel the $\Phi^4_3$ Wick-trace and cubic-sunset shifts of \eqref{eq:phi43_lattice}, while proving the non-Gaussian lattice-to-continuum tilt and hard-shell transfer estimates needed to carry \Cref{thm:free_and_rough} from $\gamma$ to the fixed interacting $\Phi^4_3$ law $\mu$ remains an open problem (\Cref{sec:open}).
+\end{remark}
+
+\section{Nonconvex Constrained Exponents and Distortion Obstructions}\label{sec:obstruction}
+
+Set \leavevmode\phantomsection\label{nt:sstar}$s_* := \min_{x > 0}(x^2 + x^{-a}) = (a+2)(a/2)^{-a/(a+2)}/a$ (for $a = 2$, $s_* = 2$). For $s < s_*$, define the tilted precision symbol \leavevmode\phantomsection\label{nt:Dsx}$D_s(x) := x^2 + x^{-a} - s > 0$ and the three convergent continuum integrals
+\begin{equation}\label{eq:JYF_def}
+J_s := c \int_0^\infty \frac{x^{2-a}}{D_s(x)}\,dx, \qquad
+Y_s := c \int_0^\infty \!\left(\frac{x^2}{D_s(x)} - 1\right)dx, \qquad
+F_s := \frac{c}{2}\int_0^\infty \!\left[x^2 \log\!\frac{D_s(x)}{x^2} + s\right]dx,
+\end{equation}
+together with the Legendre rate function \leavevmode\phantomsection\label{nt:Israte}$I_s := F_s - \frac{1}{2}J_s + \frac{1}{2}s Y_s$. Differentiating the scaling identity $F(p, b) = p^{3/(a+2)} F_{b p^{-2/(a+2)}}$ at $(1, s)$ yields $3F_s = \frac{a+2}{2}J_s - s Y_s$, and hence
+\begin{equation}\label{eq:Is_homog}
+I_s = \frac{(a - 1)J_s + s Y_s}{6}.
+\end{equation}
+Since $Y_0 < 0$, $Y_s' = c\int_0^\infty x^2/D_s(x)^2\,dx > 0$, and $Y_s \to +\infty$ as $s \uparrow s_*$, there is a unique \leavevmode\phantomsection\label{nt:s0root}$s_0 \in (0, s_*)$ with $Y_{s_0} = 0$. Define the constrained log-cost multiplier \leavevmode\phantomsection\label{nt:La_mult}$L_a := (J_{s_0}/J_0)^{(a+2)/(a-1)}$ and base nonconvex distortion threshold \leavevmode\phantomsection\label{nt:Da_dist}$D_a := (J_{s_0}/J_0)^{(a+2)/6}$.
+
+\begin{theorem}[Exact constrained Gaussian exponents and nonconvex distortion obstructions]\label{thm:nonconvex_obstruction}
+Let $a = 2\sigma > 1$, let \leavevmode\phantomsection\label{nt:Vren}$V := \lim_{N \to \infty} \sum_{0 < q_i \le N} (u_i^2 - C_i)$ denote the $L^2(\gamma)$-renormalized integrated square of the nonconstant modes of the centered Gaussian free field $\gamma$, and let \leavevmode\phantomsection\label{nt:Erset}$\{E_r\}_{r > 0}$ be any increasing family of Borel neighborhoods of $0$ in $H^{-\sigma}(\T^3)$ satisfying $E_r \subset B_r$ and the enlargement condition
+\begin{equation}\label{eq:enlargement_cond}
+E_r + B_{c_0 r^P \delta^Q} \subset E_{(1+\delta)r} \qquad (0 < \delta < 1/2)
+\end{equation}
+for fixed positive constants $c_0, P, Q$ (no convexity, symmetry, or star-shapedness is assumed; in particular, balls of any translation-invariant metric $d$ obeying $c_1\|z\|_W^\alpha \le d(0, z) \le c_2\|z\|_W^\alpha$ with $0 < \alpha \le 1$ satisfy \eqref{eq:enlargement_cond} with $P = 1$, $Q = 1/\alpha$, $c_0 = (c_1/c_2)^{1/\alpha}$, and inscribed ball $B_{r/D}$ where \leavevmode\phantomsection\label{nt:Ddist}$D := (c_2/c_1)^{1/\alpha}$).
+\begin{enumerate}
+\item \emph{(Exact analytical evaluations at $a = 2$ and $a = 4$)} For $a = 2$ ($\sigma = 1$, $H^{-1}$), $J_s = (4\pi\sqrt{2 - s})^{-1}$ and $Y_s = (s - 1)J_s$, giving $s_0 = 1$, $L_2 = 4$, and $D_2 = 2^{1/3} \approx 1.259921$. For $a = 4$ ($\sigma = 2$, $H^{-2}$), exact sextic factorization gives $s_0 = (3/4)^{1/3}$, $J_{s_0}/J_0 = 3/2$, $L_4 = 9/4$, and $D_4 = 3/2$.
+\item \emph{(Exact constrained free-Gaussian small-ball exponent)} For every fixed $0 \le s < s_*$,
+\begin{equation}\label{eq:constrained_rate}
+\lim_{K \to \infty} K^{-3} \log \gamma\bigl(\|u\|_W^2 \le J_s K^{1-a},\; V \ge Y_s K\bigr) = -I_s.
+\end{equation}
+In particular, requiring $V \ge 0$ inside $B_r$ multiplies the leading negative log small-ball probability $-\log \gamma(B_r)$ by $L_a$ ($4$ in $H^{-1}$, $9/4$ in $H^{-2}$).
+\item \emph{(Nonconvex zero-deficit obstruction and strict enlargement boost)} Normalize $K = K(r)$ by $r^2 = J_{s_0} K^{1-a}$, and assume $\{E_r\}$ satisfies the \emph{zero-deficit small-ball condition} under $\gamma$: for every $\gamma_0 > 0$,
+\begin{equation}\label{eq:zero_deficit}
+\lim_{r \downarrow 0} K(r)^{-3} \log \frac{\gamma\bigl(E_r \cap \{V \ge -\gamma_0 K(r)\}\bigr)}{\gamma(E_r)} = 0.
+\end{equation}
+Then
+\begin{equation}\label{eq:cost_obstruction}
+\liminf_{r \downarrow 0} \frac{\log \gamma(E_r)}{\log \gamma(B_r)} \ge L_a,
+\end{equation}
+and any inscribed ball $B_{r/D} \subset E_r$ forces $D \ge D_a$. Moreover, under \eqref{eq:enlargement_cond} with $P = 1$, $Q < (a+3)/2$, and enlargement constant $d_0 > 0$, setting $v(x) = x^2/D_{s_0}(x)$, \leavevmode\phantomsection\label{nt:Vstar}$V_* := \sup_{x>0} x^{-a}/D_{s_0}(x)$, \leavevmode\phantomsection\label{nt:GRcost}$G_R := \frac{c}{2}\int_R^\infty x^2(v - 1 - \log v)\,dx$, and \leavevmode\phantomsection\label{nt:dRdisp}$d_R := \bigl((c/J_{s_0})\int_R^\infty x^{-a}(\sqrt{v} - 1)^2\,dx\bigr)^{1/2}$, any $R > 1$ and $\delta \in (0, 1/2)$ obeying $G_R > I_{s_0}[1 - (1+\delta)^{-6/(a-1)}]$ and $d_R < d_0 \delta^Q$ yield
+\begin{equation}\label{eq:enlargement_boost}
+\liminf_{r \downarrow 0} \frac{-\log \gamma(E_r)}{K^3} \ge I_{s_0} + \frac{J_{s_0}(d_0 \delta^Q - d_R)^2}{2 V_*}.
+\end{equation}
+In particular, for any bi-Lipschitz translation-invariant metric ($\alpha = 1$) whose balls satisfy \eqref{eq:zero_deficit}, the distortion must satisfy strictly
+\begin{equation}\label{eq:strict_D_bounds}
+D > 1.2606 \quad \text{in } H^{-1} \; (a = 2), \qquad D > \frac{3}{2} \quad \text{in } H^{-2} \; (a = 4).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_constrained_cost_and_distortion.pdf}
+\caption{\textbf{Constrained small-ball cost factors and nonconvex distortion obstructions (\Cref{thm:nonconvex_obstruction}).} (a)~Leading log-cost multiplier $L_{2\sigma}$ across $\sigma \in (1/2, 8]$, matching exact analytic values $L_2 = 4$ and $L_4 = 9/4$. (b)~Base nonconvex distortion floor $D_{2\sigma}$ (exact $2^{1/3}$ in $H^{-1}$, $3/2$ in $H^{-2}$) and the strict enlargement bound $D > 1.2606$ in $H^{-1}$.}
+\label{fig:obstruction}
+\end{figure}
+
+\begin{proof}
+\emph{Part~1.} For $a = 2$, $x \mapsto 1/x$ equates $\int_0^\infty (x^4 - sx^2 + 1)^{-1}dx$ and $\int_0^\infty x^2(x^4 - sx^2 + 1)^{-1}dx$; summing both and substituting $y = x - 1/x$ gives $\int_{-\infty}^\infty (y^2 + 2 - s)^{-1}dy = \pi/\sqrt{2 - s}$, so $J_s = (4\pi\sqrt{2 - s})^{-1}$ and $Y_s = (s - 1)J_s$. Thus $s_0 = 1$, $J_1/J_0 = \sqrt{2}$, $L_2 = (\sqrt{2})^4 = 4$, and $D_2 = (\sqrt{2})^{4/6} = 2^{1/3}$.
+
+For $a = 4$, parametrize $s = 2B - A^2$ with $B \in [6^{1/3}, 2]$, $A = B^2/2$, and $p(x) = x^3 - Bx + i(Ax^2 - 1)$. Direct expansion yields $|p(x)|^2 = x^6 - sx^4 + 1$ on $\R$. Since $AB = B^3/2 \ge 3 > 1$ and $\operatorname{Im} p(0) = -1$, $p$ has no real roots; at $B = 2$ ($s = 0$), $p(x) = (x + i)(x^2 + ix - 1)$ has all three roots in the lower half-plane, and continuity keeps all roots in $\{\operatorname{Im} z < 0\}$ across $[6^{1/3}, 2]$. Setting $I_j = \int_0^\infty x^j/|p(x)|^2\,dx$ ($j = 0, 2, 4$) and closing $\int_{-\infty}^\infty x^k/p(x)\,dx$ ($k = 0, 1, 2$) in the upper half-plane (zero residue; semicircle gives $0, 0, i\pi$ respectively), taking imaginary, real, and imaginary parts gives
+\[
+I_0 = A I_2, \qquad I_4 = B I_2, \qquad A I_4 - I_2 = \frac{\pi}{2}.
+\]
+Hence $J_s = c I_2 = c\pi/[2(AB - 1)]$ and $Y_s = c(s I_4 - I_0) = c(sB - A)I_2$. At $B = 2$ ($s = 0$), $AB - 1 = 3$; at $B = 6^{1/3}$, $s = B/2 = (3/4)^{1/3}$ satisfies $sB = A$, giving $Y_{s_0} = 0$ and $AB - 1 = 2$. Thus $J_{s_0}/J_0 = 3/2$, proving $L_4 = (3/2)^2 = 9/4$ and $D_4 = 3/2$.
+
+\emph{Part~2.} For fixed $0 \le s < s_*$ and $M > 1$, split $u = u_{\le MK} + u_{> MK}$ into independent Gaussian band and tail components, with $V = V_{\le MK} + V_{> MK}$ where $V_{\le MK} = \sum_{0 < q_i \le MK}(u_i^2 - C_i)$ and $V_{> MK} = \sum_{q_i > MK} C_i(\xi_i^2 - 1)$ ($\xi_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, 1)$). Since $\max_{q_i > MK} C_i \le (MK)^{-2}$ and $\sum_{q_i > MK} C_i^2 \sim c(MK)^{-1}$, Bernstein's inequality for centered chi-square sums gives $\gamma(|V_{> MK}| > \varepsilon K) \le 2\exp(-c_1 M \varepsilon^2 K^3)$ for fixed $\varepsilon > 0$. On the remaining event $\{\|u_{\le MK}\|_W^2 \le J_s K^{1-a},\; V_{\le MK} \ge (Y_s - \varepsilon)K\}$, exponential Markov against the band-tilted Gaussian \leavevmode\phantomsection\label{nt:QsM}$\mathbb{Q}_{s, M}$ of diagonal precision $A_i + K^{a+2} W_i - s K^2$ on $0 < q_i \le MK$ gives an upper bound $\exp\bigl(-K^3(F_M(1, s) - \frac{1}{2}J_s + \frac{1}{2}s(Y_s - \varepsilon)) + o(K^3)\bigr)$, where $F_M(p, b_1) = \frac{c}{2}\int_0^M [x^2\log((x^2 + px^{-a} - b_1)/x^2) + b_1]\,dx$. Sending $K \to \infty$, then $M \to \infty$, then $\varepsilon \downarrow 0$ yields $\limsup K^{-3}\log \gamma(\|u\|_W^2 \le J_s K^{1-a},\; V \ge Y_s K) \le -I_s$.
+
+For the matching lower bound, observe that the $2 \times 2$ Hessian of $-F_M(p, b_1)$ in $(p, -b_1)$ is a positive multiple of the Gram matrix of $(x^{-a}, 1)$ under a strictly positive weight on $(0, M)$, hence strictly positive definite by Cauchy--Schwarz. Therefore, for any small $\delta > 0$, we may choose $(p, b_1)$ arbitrarily close to $(1, s)$ inside the positive-precision domain so that under the tilted band law $\mathbb{Q}_{p, b_1, M}$, $\Exp\|u_{\le MK}\|_W^2 = (J_s - 2\delta)K^{1-a}$ and $\Exp V_{\le MK} = (Y_s + 2\delta)K$, both with variances $O_M(K^{-3})$ in rescaled units. Choosing $M$ large enough that the independent tail satisfies $\Exp\|u_{> MK}\|_W^2 \sim \frac{c}{a-1} M^{1-a} K^{1-a} < \delta K^{1-a}$ (with $\Var(\|u_{> MK}\|_W^2) = O(M^{1-2a} K^{2-2a})$ and $\Var(V_{> MK}) = O((MK)^{-1})$), Chebyshev's inequality shows that under $\mathbb{Q}_{p, b_1, M} \otimes \gamma_{> MK}$, the intersection $\{\|u_{\le MK}\|_W^2 \le (J_s - \delta)K^{1-a},\; \|u_{> MK}\|_W^2 \le \delta K^{1-a},\; V_{\le MK} \ge (Y_s + \delta)K,\; V_{> MK} \ge -\delta K\}$ has probability $1 - o(1)$ and lies inside $\{\|u\|_W^2 \le J_s K^{1-a},\; V \ge Y_s K\}$. Changing measure back to $\gamma$ and letting $K \to \infty$, $M \to \infty$, $\delta \downarrow 0$ yields \eqref{eq:constrained_rate}. Matching $r^2 = J_0 K_0^{1-a} = J_{s_0} K^{1-a}$ gives $(K/K_0)^3 = (J_{s_0}/J_0)^{3/(a-1)}$, and by \eqref{eq:Is_homog} $I_{s_0}/I_0 = J_{s_0}/J_0$, yielding the cost ratio $L_a = (J_{s_0}/J_0)^{(a+2)/(a-1)}$.
+
+\emph{Part~3.} Because $E_r \subset B_r$, applying Part~2 at $s < s_0$ slightly below $s_0$ (so $Y_s < 0$, covering $\{V \ge -\gamma_0 K\}$ for $\gamma_0 = -Y_s > 0$) together with \eqref{eq:zero_deficit} gives $\liminf_{r\downarrow 0} K^{-3}(-\log \gamma(E_r)) \ge I_s$; letting $s \uparrow s_0$ by continuity of $I_s$ yields $\liminf_{r\downarrow 0} K^{-3}(-\log \gamma(E_r)) \ge I_{s_0}$, proving \eqref{eq:cost_obstruction}. Since $B_{r/D} \subset E_r$ implies $-\log \gamma(E_r) \le -\log \gamma(B_{r/D}) = (I_0 D^{6/(a-1)} + o(1)) K_0^3$, comparing with $L_a I_0 K_0^3$ gives $D^{6/(a-1)} \ge L_a$, i.e., $D \ge D_a = (J_{s_0}/J_0)^{(a+2)/6}$.
+
+Now fix $R > 1$ and $\delta \in (0, 1/2)$ obeying the hypotheses of Part~3, and suppose for contradiction that along a sequence $r \downarrow 0$ we have $-\log \gamma(E_r) \le (I_{s_0} + e)K^3$ for some $0 < e < J_{s_0}(d_0 \delta^Q - d_R)^2/(2 V_*)$. Pick $e' \in (e, J_{s_0}(d_0 \delta^Q - d_R)^2/(2 V_*))$, small $\gamma_0 > 0$, and large $M > R$. Using the band-tilted Gaussian $\mathbb{Q}_{s_0, M}$ at $s = s_0$ (precision $D_{s_0}(q/K) K^2$ on $0 < q \le MK$ and free precision $A_i$ on $q > MK$), set $A = E_r \cap \{V_{\le MK} \ge -2\gamma_0 K\}$. By \eqref{eq:zero_deficit} and the Bernstein tail bound for $V_{> MK}$, $\gamma(A) \ge e^{-(I_{s_0} + e + o(1))K^3}$; since $E_r \subset B_r$, the Radon--Nikodym identity $d\mathbb{Q}_{s_0, M}/d\gamma(u) = \exp\bigl(K^3 F_M(1, s_0) - \frac{1}{2}K^{a+2}\|u_{\le MK}\|_W^2 + \frac{1}{2}s_0 K^2 V_{\le MK}(u)\bigr)$ implies $\mathbb{Q}_{s_0, M}(A) \ge \exp(-(e' + o(1))K^3)$ for small $\gamma_0$ and large $M$. Under $\mathbb{Q}_{s_0, M}$, the map $u \mapsto \dist_W(u, A)/r$ has squared Lipschitz constant at most $(V_* + o(1))/(J_{s_0} K^3)$ in standard Gaussian coordinates, so by Gaussian concentration \cite{Borell75,Gross75,BakryEmery85,Ledoux01}, a draw $Y_{s_0} \sim \mathbb{Q}_{s_0, M}$ satisfies $\dist_W(Y_{s_0}, A) \le (\sqrt{2 V_* e'/J_{s_0}} + \varepsilon)r$ with probability $\ge 3/4$.
+
+Couple $Y_{s_0}$ to $Y' \sim \mathbb{Q}_{s_0, R}$ (tilted only on $0 < q \le RK$, free on $q > RK$) by multiplying each coordinate on $RK < q_i \le MK$ by $v(q_i/K)^{-1/2}$. Then $\Exp\|Y' - Y_{s_0}\|_W^2 = (d_R^2 + o_M(1))r^2$ with variance $O(K^{-3} r^4)$, so $\|Y' - Y_{s_0}\|_W \le (d_R + \varepsilon)r$ with probability $1 - o(1)$. Because $\sqrt{2 V_* e'/J_{s_0}} + d_R < d_0 \delta^Q$, the triangle inequality and \eqref{eq:enlargement_cond} place $Y' \in A + B_{d_0 \delta^Q r} \subset E_{(1+\delta)r}$ with probability $\ge 1/2$. On the other hand, the relative entropy per $K^3$ of $\mathbb{Q}_{s_0, R}$ with respect to $\gamma$ is $\frac{c}{2}\int_0^R x^2(v - 1 - \log v)\,dx = I_{s_0} - G_R$, and by Chebyshev the log Radon--Nikodym derivative $\log(d\mathbb{Q}_{s_0, R}/d\gamma)(Y')$ concentrates within $(I_{s_0} - G_R + o(1))K^3$ with probability $1 - o(1)$. Intersecting these two events yields $\gamma(E_{(1+\delta)r}) \ge \frac{1}{4}\exp(-(I_{s_0} - G_R + o(1))K^3)$, contradicting \eqref{eq:cost_obstruction} at radius $(1+\delta)r$ (where $K((1+\delta)r)^3 = (1+\delta)^{-6/(a-1)} K^3$ and $I_{s_0} - G_R < I_{s_0}(1+\delta)^{-6/(a-1)}$). This proves \eqref{eq:enlargement_boost}. At $a = 2$ ($\alpha = 1$), if $D \le 1.27$ then $d_0 = 1/1.27$; taking $R = 2$, $\delta = 89/1000$, $Q = 1$, $V_* = 4/3$, and using $v = (1 - y^2 + y^4)^{-1}$ ($y = 1/x \le 1/2$) gives $d_R^2 \le 1/(320\pi) < 0.032^2$ and $G_R/I_{s_0} \ge (3/\pi)(1/2 - 1/12 + 1/160) > 1 - 1.089^{-6}$, whence exact rational arithmetic yields $D^6/4 \ge 1 + \frac{9}{4}(0.038)^2 > (1.2606)^6/4$, proving $D > 1.2606$. The same qualitative scaling $G_R \sim c s_0^2/(4R)$ versus $d_R = O(R^{-(a+3)/2})$ proves strict inequality $D > 3/2$ at $a = 4$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_precision_and_enlargement.pdf}
+\caption{\textbf{Constrained precision symbols and enlargement tradeoff (\Cref{thm:nonconvex_obstruction}).} (a)~Momentum precision $D_s(x) = x^2 + x^{-a} - s$ at $s = 0$ and $s = s_0$ for $H^{-1}$ ($a=2$) and $H^{-2}$ ($a=4$). (b)~Cost saving $G_R/I \sim c s_0^2/(4R)$ decaying strictly slower than the tail $W$-displacement $d_R = O(R^{-(a+3)/2})$, forcing strict enlargement bounds at $R = 2$ ($D > 1.2606$ in $H^{-1}$).}
+\label{fig:enlargement}
+\end{figure}
+
+\section{Calibrated Signed Quadratic Form and Hard-Shell Asymptotics}\label{sec:calibration}
+
+To overcome \Cref{thm:nonconvex_obstruction} at finite distortion, we replace a positive Sobolev ball by a signed quadratic form that penalizes low frequencies steeply while granting a controlled negative reward on a disjoint higher momentum band, calibrated to cancel the anomalous shift in the integrated square.
+
+Fix smooth nonincreasing functions $\psi, \zeta : [0, \infty) \to [0, 1]$ with $\psi = 1$ on $[0, 1]$, $\psi = 0$ on $[2, \infty)$, $\psi' < 0$ on $(1, 2)$, and $\zeta = 1$ on $[0, 2]$, $\zeta = 0$ on $[3, \infty)$. Fix \leavevmode\phantomsection\label{nt:etadepth}$\eta := 10^{-3}$, a large cutoff $F$ (concretely $F = 4012$), and a smooth bump $0 \le \varphi \le 1$ supported in $(4, F)$ with $\varphi = 1$ on an interval of length $> 4/\eta$. For transition parameter \leavevmode\phantomsection\label{nt:Ltrans}$L \ge 1$, band depth $b \in [0, \eta]$, and momentum scale \leavevmode\phantomsection\label{nt:Kscale}$K = K(r) := r^{-d}$ ($r^2 = K^{1-a}$), define the radial profiles
+\begin{equation}\label{eq:signed_profile}
+g(x) := \zeta(x) \exp\bigl(L \psi(x)\bigr), \qquad f_b(x) := g(x) - b x^{a+2} \varphi(x),
+\end{equation}
+and the diagonal Fourier multipliers \leavevmode\phantomsection\label{nt:Pmult}$P(K, b) := K^{a+2} W f_b(q/K)$ and \leavevmode\phantomsection\label{nt:Pplus}$P^+(K) := K^{a+2} W g(q/K)$, with perturbed Green operator \leavevmode\phantomsection\label{nt:Gop}$G := (A + P)^{-1}$, \leavevmode\phantomsection\label{nt:Hop}$H := P G$, trace difference \leavevmode\phantomsection\label{nt:GammaTr}$\Gamma(K, b) := \tr(C - G)$, factored cubic difference \leavevmode\phantomsection\label{nt:DeltaT}$\Delta T(K, b) := T(C) - T(G)$, and signed threshold \leavevmode\phantomsection\label{nt:RKthr}$R(K, b) := \tr\,H$. Define also the normalized log-determinants
+\begin{equation}\label{eq:DL_NL}
+D_L := c \int_0^\infty x^2 \log\!\bigl(1 + x^{-a-2} g(x)\bigr)\,dx, \qquad
+N_L := c \int_0^\infty x^2 \log\!\bigl(1 - b_L \varphi(x)\bigr)\,dx,
+\end{equation}
+and for any diagonal multiplier $U$ with $A + U > 0$, set \leavevmode\phantomsection\label{nt:QUform}$Q_U(z) := \langle z, U z\rangle$ and free-field tilt normalizer \leavevmode\phantomsection\label{nt:ZUh}$Z(U, h) := \int \exp(-Q_U(u - h)/2)\,d\gamma$ with tilted Gaussian law $\nu(U, h)$.
+
+\begin{theorem}[Signed quadratic calibration, determinant growth, and dyadic mass shift]\label{thm:signed_profile}
+Fix $\lambda > 0$, $a = 2\sigma > 1$, $L \ge 1$, and any finite real shift parameter \leavevmode\phantomsection\label{nt:ell0}$\ell_0 \in \R$ (with $\ell_0 = 0$ as default).
+\begin{enumerate}
+\item \emph{(Unique $C^1$ calibration and uniform threshold bounds)} For all sufficiently large $K$, there exists a unique $b = b(K) \in (0, \eta)$ solving
+\begin{equation}\label{eq:calib_eq}
+3\lambda \Gamma(K, b) - 6\lambda^2 \Delta T(K, b) = \ell_0.
+\end{equation}
+As $K \to \infty$, $b(K) \to b_L \in (0, \eta)$ (independent of $\ell_0$) and $K b'(K) \to 0$. Setting $R(K) = R(K, b(K))$, there exists $C_0 > 0$ independent of $L$ such that $|R(K)|/K^3 \le C_0$ and $K \partial_K (R(K)/K^3) \to 0$.
+\item \emph{(Determinant comparison and coarse-grid precision shift)} We have $D_L \ge c L/3$ and $N_L \le 0$ with $|N_L|$ bounded independently of $L$. On dyadic grids of side $n \sim K^B$ ($B > 30$) and in the continuum limit, for $w \in [1, 2]$,
+\begin{equation}\label{eq:det_limits}
+K^{-3}\log\det\bigl(1 + C_n P^+(wK)\bigr) \to w^3 D_L, \qquad
+K^{-3}\log\det\bigl(1 + C_n P(K, b(K))\bigr) \to D_L + N_L
+\end{equation}
+(and the same limits hold for the continuum Fredholm determinants $\det(1 + C P^+(wK))$ and $\det(1 + C P(K, b(K)))$). Moreover, on the coarse grid with bare mass $b_{\bare} = 6\lambda^2 T(C_n) + m$, the self-consistent scalar shift $s = b_{\bare} - 3\lambda\,\tr(C_n - (A_n + P + s)^{-1})$ satisfies $s = O_L(\log K)$, effective mass \leavevmode\phantomsection\label{nt:betaeff}$\beta := -s + 6\lambda^2 T(G_n(s)) = \ell_0 - m + o(1)$, and $\tr(P G_n(s)) = R(K) + O_L(K\log K)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_signed_profile_calibration.pdf}
+\caption{\textbf{Signed multiplier profile and calibration (\Cref{thm:signed_profile}).} (a)~Smooth plateau $\psi$, outer cutoff $\zeta$, and moving transition window $J = [4/3, 5/3]$. (b)~Unique calibrated negative band depth $b_L \in (0, \eta)$ across $a \in (1, 8]$ and $L \in \{1, 40, 150\}$, verified by adaptive quadrature and $300$-node Gauss--Legendre integration to residual $5.56 \times 10^{-15}$.}
+\label{fig:calibration}
+\end{figure}
+
+\begin{proof}
+\emph{Parts~1--2.} Because $1 - \eta > 0$ and the plateau covers $[0, 1]$, $G \le C'/(K^2 + q^2)$, while $C - G$ is supported on $q \le FK$ with $|C - G| \le C'/(1 + q^2)$, so $\sum |C - G| = O(K)$ and the factored cubic difference $\Delta T$ (each of its three terms carrying one compactly supported leg $C - G$ and two free/perturbed legs with twofold convolution $O(1/(1+|k|))$) satisfies $\Delta T = O(\log K)$ together with its $\partial_b$ and $K\partial_K$ derivatives. Setting $v_b(x) = (1 + x^{-a-2} f_b(x))^{-1}$, Riemann-sum convergence gives uniformly on $[0, \eta]$:
+\[
+\frac{\Gamma(K, b)}{K} \to c\int_0^\infty (1 - v_b(x))\,dx, \qquad
+\frac{R(K, b)}{K^3} \to c\int_0^\infty x^2(1 - v_b(x))\,dx,
+\]
+with vanishing logarithmic $K$-derivatives (since the scaled derivatives integrate total derivatives $-(xw)'$ and $-(x^3 w)'$ with vanishing boundary values). At $b = 0$, the limiting first integral is positive ($\le 3c$), while at $b = \eta$, the negative reward exceeds $\eta\int \varphi > 4$, making it strictly negative, with derivative $-\int \varphi/(1 - b\varphi)^2 < 0$ uniformly bounded away from zero. Thus \eqref{eq:calib_eq} has a unique $C^1$ root $b(K) \to b_L \in (0, \eta)$ with $K b'(K) \to 0$, and $|1 - v_b| \le 1$ on $[0, F]$ gives $|R(K)|/K^3 \le C_0$ independently of $L$.
+
+For \eqref{eq:det_limits}, the positive and negative supports are disjoint, $D_L \ge c\int_0^1 x^2 L\,dx = cL/3$, and $|N_L|$ depends only on $(\eta, F)$; Riemann-sum convergence yields both the continuum Fredholm and dyadic-grid determinant limits. On grids $n \sim K^B$ ($B > 30$), discarding legs above $K^4$ costs $O(K^{-3})$ and the lattice dispersion error $O(q^4/n^2)$ yields $|\Gamma_n(0) - \Gamma| = o(1)$ and $|\Delta T_n(0) - \Delta T| = o(1)$. Hence $b_{\bare} - 3\lambda \Gamma_n(0) = O_L(\log K)$, and since $\Gamma_n'(s) = \tr\,G_n(s)^2 = O(1/K)$, the fixed-point map contracts on $|s| \le C_L \log K$, yielding $\beta = -s + 6\lambda^2 T(G_n(s)) = \ell_0 - m + o(1)$ and $\tr(P G_n(s)) = R(K) + O_L(K\log K)$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_determinant_and_explicit_L.pdf}
+\caption{\textbf{Linear determinant growth and explicit finite $L$ bounds (\Cref{thm:signed_profile,thm:metric_construction}).} (a)~Normalized log-determinant $D_L$ growing linearly above $cL/3$. (b)~Exact rational exponents $\log_{10} L$ satisfying \eqref{eq:explicit_L} ($10^{37}$ at $a=2$, $10^{45}$ at $a=4$), certifying existence of finite-distortion action metrics.}
+\label{fig:det_L}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_lattice_calibration_verification.pdf}
+\caption{\textbf{Finite 3D dyadic lattice calibration checks (\Cref{thm:signed_profile}).} (a)~Convergence $|\beta - (\ell_0 - m)| \to 0$ on periodic lattices $\T_n^3$ ($n = 8, 16, 32$) for full massive and zero-mean slice laws at $a = 2, 4$ (with factored cubic differences agreeing with brute $O(n^9)$ modular enumeration at $n=8$ to $2.22 \times 10^{-16}$). (b)~Convex-path log-determinant derivative error ($< 3.64 \times 10^{-12}$).}
+\label{fig:lattice}
+\end{figure}
+
+\section{Complete Finite-Distortion Action Metric and Transition Necessity}\label{sec:metric}
+
+Fix a smooth cutoff $0 \le \chi \le 1$ supported strictly inside $J = [4/3, 5/3]$ and equal to $1$ on $[7/5, 8/5]$. For $r > 0$ with $K = K(r) = r^{-d}$, write the rescaled quadratic forms \leavevmode\phantomsection\label{nt:Urform}$U_r(z) := \sum W_i g(q_i/K) z_i^2$, \leavevmode\phantomsection\label{nt:Urchi}$U_r^\chi(z) := \sum W_i \chi(q_i/K) g(q_i/K) z_i^2$, \leavevmode\phantomsection\label{nt:Mrform}$M_r(z) := \sum W_i f_{b(K)}(q_i/K) z_i^2$, and normalized threshold \leavevmode\phantomsection\label{nt:Arthr}$A_r := R(K)/K^3$, so that $Q_P(z) - R(K) = K^3(M_r(z)/r^2 - A_r)$.
+
+Fix the explicit $L$-independent constants \leavevmode\phantomsection\label{nt:B0const}$B_0 := 10 + d \ge 1$ and \leavevmode\phantomsection\label{nt:j0const}$j_0 := (2000 \cdot 2^{a+2})^{-1} > 0$, choose $L$ large and $t_0 > 0$ small as below, and define two classes of elementary displacements:
+\begin{itemize}[nosep]
+\item Every displacement $z \in H^{-\sigma}$ is allowed as an \emph{ordinary step} of price $e^{L/2}\|z\|_W$.
+\item For $0 < t < t_0$, a displacement $z \in H^{-\sigma}$ is allowed as a \emph{special step} of price $t$ if all four strict inequalities hold:
+\begin{equation}\label{eq:special_step}
+\|z\|_W^2 < B_0 t^2, \qquad U_t(z) < B_0 t^2, \qquad U_t^\chi(z) > j_0 t^2, \qquad M_t(z) < A_t t^2.
+\end{equation}
+\end{itemize}
+Define \leavevmode\phantomsection\label{nt:Dmetric}$D(x, y)$ as the infimum of total prices over all finite lists of steps summing to $x - y$, and write \leavevmode\phantomsection\label{nt:BDball}$B_D(h, r) := \{z : D(z, h) < r\}$ and \leavevmode\phantomsection\label{nt:Grset}$G_r$ for the open set \eqref{eq:special_step} at $t = r$.
+
+\begin{theorem}[Complete finite-distortion translation-invariant metric and ball inclusion]\label{thm:metric_construction}
+Fix $\lambda > 0$, $\sigma > 1/2$, and $\ell_0 \in \R$, with $B_0 = 10 + d$ and $j_0 = (2000 \cdot 2^{a+2})^{-1}$. Choose $C > 0$ with $d c C > 2(B_0 + C_0 + 2)$, set \leavevmode\phantomsection\label{nt:thetar}$\theta = 1 - C/L$ and \leavevmode\phantomsection\label{nt:wscale}$w = \theta^{-d}$, and take $L$ large enough that $\theta > 1/2$, $w^{a+2} \le 2$, $(L/C)^d > F$, and $(j_0/4) p_1 (1 + p_1 C)^{-1} L > C_2 + C_3 + 3 C_4^2$ (explicitly achieved by \eqref{eq:explicit_L} below), and then $t_0 > 0$ sufficiently small.
+\begin{enumerate}
+\item \emph{(Complete bi-Lipschitz invariant metric)} $D$ is a complete metric on $H^{-\sigma}(\T^3)$, invariant under field translations, spatial torus translations, and spatial reflections, satisfying globally
+\begin{equation}\label{eq:bilip}
+\frac{1}{\sqrt{B_0}}\|x - y\|_W \le D(x, y) \le e^{L/2}\|x - y\|_W.
+\end{equation}
+\item \emph{(Deterministic two-alternative ball inclusion)} For every $0 < r < t_0$,
+\begin{equation}\label{eq:two_alt}
+G_r \subset B_D(0, r) \subset \bigl\{Q_P < R(K)\bigr\} \cup \bigl\{U_{\theta r} \le B_0 r^2\bigr\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1.} Concatenation and negation of step lists give the triangle inequality and symmetry; every step of price $t$ has $\|z\|_W \le \sqrt{B_0}\,t$ (since $B_0 \ge 1$), giving \eqref{eq:bilip} and completeness. Radial Fourier multipliers preserve spatial torus translations and reflections.
+
+\emph{Part~2.} For $z \in G_r$, continuity of $b(K(t))$ and $A_t$ near $t = r$ implies $z$ satisfies \eqref{eq:special_step} at some $t < r$, giving $D(z, 0) < r$, hence $G_r \subset B_D(0, r)$. Conversely, take any finite list of total price $< r$. If every special step has price $t \le \theta r$, monotonicity of $g$ gives $U_{\theta r}(z_i) \le U_t(z_i) < B_0 t^2$, and ordinary steps satisfy $U_{\theta r}(z_i) \le e^L \|z_i\|_W^2 = (\text{price})^2$; Minkowski's inequality for the seminorm $U_{\theta r}^{1/2}$ places the sum inside $\{U_{\theta r} \le B_0 r^2\}$.
+
+Otherwise, there is a unique dominant special step $z$ of price $t > \theta r$; write $y$ for the sum of all remaining steps and $t = (1 - \delta)r$ with $\delta \in (0, C/L)$. Every remaining special step has price $s < \delta r$, so on all frequencies $q \le F K(r)$ we have $q/K(s) \le (s/r)^d F < (C/L)^d F < 1$, where $g \equiv e^L$; hence
+\[
+\|\Pi_{q \le F K(r)} y\|_W \le \sqrt{B_0}\,e^{-L/2} \delta r.
+\]
+For $x = q/K(t) \in J$, the shifted argument $x' = q/K(r) = x(1 - \delta)^{-d}$ lies in a compact subinterval of $(1, 2)$ where $-\psi' \ge p_0 > 0$, with $x' - x \ge (4d/3)\delta$, so $g(x') \le g(x)\exp(-p_1 L \delta)$ ($p_1 = 4dp_0/3$). Using $1 - e^{-u} \ge u/(1+u)$ ($u \ge 0$), $t > r/2$, and $U_t^\chi(z) > j_0 t^2$, the moving transition drops the positive energy by at least
+\[
+U_r(z) - U_t(z) \le -j_0 t^2\bigl(1 - e^{-p_1 L \delta}\bigr) \le -\frac{j_0 p_1}{4(1 + p_1 C)} L \delta r^2.
+\]
+Meanwhile, by \Cref{thm:signed_profile}(1) ($|Kb'| \le 1$, $|K\partial_K(R/K^3)| \le 1$ for $t < t_0$), the negative-band drift and threshold drift satisfy $|M_r(z) - M_t(z) - (U_r(z) - U_t(z))| \le C_2 \delta r^2$ and $|A_r r^2 - A_t t^2| \le C_3 \delta r^2$, while weighted Cauchy--Schwarz on $y$ gives $|M_r(z+y) - M_r(z)| \le 3 C_4^2 \delta r^2$ ($C_2, C_3, C_4$ independent of $L$). By the choice of $L$, the transition drop strictly dominates $(C_2 + C_3 + 3 C_4^2)\delta r^2$, forcing $M_r(z + y) < A_r r^2$, i.e., $Q_P(z + y) < R(K)$, proving \eqref{eq:two_alt}. Using the explicit logistic cutoff $\rho(u) = (1 + \exp((1-u)^{-1} - u^{-1}))^{-1}$ on $(0, 1)$, $\psi(x) = \rho(x-1)$, $\zeta(x) = \rho(x-2)$, $\varphi(x) = (1-\rho(x-5))\rho(x-4010)$ ($F = 4012$), $B_0 = 10 + d$, $j_0 = (2000 \cdot 2^{a+2})^{-1}$, $C_0 = F^3$, $C = 100(B_0 + C_0 + 2)/d$, $p_1 = 4d/300$, $C_2 = 2d B_0 F^{a+2}(1 + \eta(a+2) + 20\eta F)$, $C_3 = 2C_0 + 2d$, and $C_4^2 = B_0(1 + \eta F^{a+2})$, any $L$ obeying
+\begin{equation}\label{eq:explicit_L}
+L > \max\!\left\{1,\; 2C,\; C F^{1/d},\; 100d(a+2)C,\; \frac{4(1 + p_1 C)(C_2 + C_3 + 3 C_4^2)}{j_0 p_1}\right\}
+\end{equation}
+satisfies all requirements unconditionally (e.g., $L = 10^{37}$ at $a = 2$ and $L = 10^{45}$ at $a = 4$; existence estimate only, not claimed optimal).
+\end{proof}
+
+\begin{proposition}[Necessity of the moving transition test]\label{prop:transition_refutation}
+With the explicit cutoffs of \Cref{thm:metric_construction}, dropping the third condition $U_t^\chi(z) > j_0 t^2$ in \eqref{eq:special_step} falsifies the single-step inclusion $z \in G_t \implies M_r(z) < A_r r^2$ for $t \in (\theta r, r)$, even with $y = 0$, on the actual discrete frequency lattice $2\pi\Z^3$.
+\end{proposition}
+
+\begin{proof}
+By the zero of the first limiting integral in \Cref{thm:signed_profile}(1), $\lim A_t \le c(9 - 25/2) < 0$. Choose $x_* \in (4010, 4011)$ to the right of the maximizer of $x^{a+2}\varphi(x)$ where $\frac{d}{dx}(x^{a+2}\varphi(x)) < 0$ and $x_*^{a+2}\varphi(x_*) \ge 4010^{a+2}/2$. Along $t \downarrow 0$ with an integer axial wave $q = 2\pi j$ hitting $q/K(t) = x_*$ exactly, let $z$ be supported on this single mode with $M_t(z) = A_t t^2$. Then $U_t(z) = 0$ and $\|z\|_W^2/t^2 \le 2c F^3/[3(1-\eta)4010^{a+2}] < 1 < B_0$ for small $t$. Differentiating $M_r(z) - A_r r^2$ in $\log r$ at $r = t$ yields a strictly positive limit (both the negative-slope multiplier term and $-2\lim A_t > 0$ are positive), so increasing $|z|$ slightly puts $z$ strictly inside $\{M_t < A_t t^2\}$ yet strictly outside $\{M_r < A_r r^2\}$ for $r > t$ arbitrarily close to $t$.
+\end{proof}
+
+\section{Gaussian Action Recovery and Residual Rough-Center Oscillation}\label{sec:rough}
+
+We now prove that the complete finite-distortion metric $D$ of \Cref{thm:metric_construction} recovers the free Gaussian Onsager--Machlup action on all of $H^1(\T^3)$ while oscillating maximally on a residual set outside $H^1(\T^3)$.
+
+\begin{theorem}[Free Gaussian action recovery and dense $G_\delta$ rough-center oscillation]\label{thm:free_and_rough}
+Let $D$ be the complete translation-invariant finite-distortion metric of \Cref{thm:metric_construction} (for fixed $\lambda > 0, \sigma > 1/2, \ell_0 \in \R$), and let $\gamma$ be the centered Gaussian free field of covariance $C = A^{-1}$ on $H^{-\sigma}(\T^3)$.
+\begin{enumerate}
+\item \emph{(Exact free Gaussian action recovery on $H^1$)} For all admissible $h, k \in H^1(\T^3)$,
+\begin{equation}\label{eq:free_OM}
+\begin{aligned}
+\gamma\bigl(B_D(h, r)\bigr) &= \bigl(1 + o(1)\bigr)\gamma\bigl\{Q_P(u - h) < R(K)\bigr\}, \\
+\lim_{r \downarrow 0} \frac{\gamma(B_D(h, r))}{\gamma(B_D(k, r))} &= \exp\!\left(\frac{\langle k, A k\rangle - \langle h, A h\rangle}{2}\right).
+\end{aligned}
+\end{equation}
+\item \emph{(Residual rough-center oscillation outside $H^1$)} There exists a residual (dense $G_\delta$) subset of centers $z \in H^{-\sigma}(\T^3)$, disjoint from $H^1(\T^3)$, such that
+\begin{equation}\label{eq:rough_osc}
+\liminf_{r \downarrow 0} \frac{\gamma(B_D(z, r))}{\gamma(B_D(0, r))} = 0, \qquad
+\limsup_{r \downarrow 0} \frac{\gamma(B_D(z, r))}{\gamma(B_D(0, r))} = +\infty.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_signed_shell_and_increment.pdf}
+\caption{\textbf{Signed hard-shell prefactor and threshold-increment scaling (\Cref{thm:signed_profile,thm:free_and_rough}).} (a)~Scaled signed Gamma hard-shell prefactor approaching $\sqrt{2/\pi} \approx 0.7979$, with exact survival expansion matching oscillatory Fourier inversion to $3.80 \times 10^{-13}$. (b)~Log probability ratio $\log[\gamma(h+G_r(T))/\gamma(B_D(h,r))]$ converging to $T/2$ ($n = 8, 50, 300$).}
+\label{fig:shell_inc}
+\end{figure}
+
+\begin{proof}
+\emph{Part~1.} Under the free Gaussian $\gamma$, the signed tilt at $h \in H^1$ has finite negative band and $A + P > 0$; completing squares coordinatewise gives $z := u - h \sim G^{1/2}(\xi - b)$ under the tilted law $\nu(P, h)$ with $\xi_i \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0, 1)$, $b_i = \sqrt{G_i} A_i h_i$, and
+\[
+Z(P, h) = \det(1 + C P)^{-1/2} \exp\!\left(-\frac{1}{2}\sum A_i H_i h_i^2\right).
+\]
+Since $|H_i| \le C_L$ and $H_i \to 1$ at every fixed mode, dominated convergence shows that $\log[Z(P, h)/Z(P, 0)] \to -\frac{1}{2}\langle h, Ah\rangle$ and $\|b\|_2^2 \to 0$. For the hard-shell prefactor, set \leavevmode\phantomsection\label{nt:vstd}$v := (2\sum H_i^2)^{1/2} \asymp K^{3/2}$ and consider the standardized quadratic $Y = v^{-1}(\sum H_i(\xi_i - b_i)^2 - \tr\,H)$ under $\nu(P, h)$. Its characteristic function is
+\[
+\phi_Y(t) = \prod_i e^{-it H_i/v}\bigl(1 - 2it H_i/v\bigr)^{-1/2} \exp\!\left(\frac{it H_i b_i^2}{v - 2it H_i}\right),
+\]
+whose real exponent is nonpositive even when $H_i < 0$, which converges pointwise to $e^{-t^2/2}$, and whose modulus obeys $|\phi_Y(t)| \le (1 + c_2 t^2/K^3)^{-c_3 K^3}$ via at least $c_1 K^3$ subannular modes below $K$ with $|H_i|$ bounded below; for all $K \ge K_0$ with $c_3 K_0^3 > 1$, this gives the uniform integrable envelope $(1 + c_2 t^2/K_0^3)^{-c_3 K_0^3}$. Dominated convergence in Fourier inversion yields uniformly bounded densities converging to $(2\pi)^{-1/2}$ at $0$, so integrating $e^{vY/2}\mathbf{1}_{Y < 0}$ gives
+\begin{equation}\label{eq:free_shell}
+\gamma\bigl\{Q_P(u - h) < R(K)\bigr\} = Z(P, h)\,e^{R(K)/2}\,\frac{2}{v\sqrt{2\pi}}\bigl(1 + o(1)\bigr).
+\end{equation}
+
+Next, we verify the three typicality inequalities of $G_r$ under $\nu(P, h)$ for our explicit constants $B_0 = 10 + d$ and $j_0 = (2000 \cdot 2^{a+2})^{-1}$. Since $\|G^{1/2} b\|_W^2 = \sum W_i G_i^2 A_i^2 h_i^2 = o(r^2)$ (and likewise for $U_r, U_r^\chi$), Riemann-sum convergence yields
+\begin{align*}
+\frac{\Exp_{\nu}\|z\|_W^2}{r^2} &\to c\int_0^\infty \frac{x^{2-a}}{x^2 + x^{-a} f_{b_L}(x)}\,dx \le c\!\left(\int_0^1 x^2\,dx + \frac{1}{1-\eta}\int_1^\infty x^{-a}\,dx\right) < 1 + d < B_0, \\
+\frac{\Exp_{\nu} U_r(z)}{r^2} &\to c\int_0^3 \frac{x^{2-a} g(x)}{x^2 + x^{-a} g(x)}\,dx \le c\int_0^3 x^2\,dx = \frac{9}{2\pi^2} < 1 < B_0, \\
+\frac{\Exp_{\nu} U_r^\chi(z)}{r^2} &\to c\int_{4/3}^{5/3} \frac{x^2 \chi(x) x^{-a-2} g(x)}{1 + x^{-a-2} g(x)}\,dx \ge \frac{1}{2\pi^2}\cdot\frac{1}{5}\!\left(\frac{7}{5}\right)^2 \frac{2^{-a-2}}{2} > \frac{1}{2000\cdot 2^{a+2}} = j_0,
+\end{align*}
+using $\chi \equiv 1$ and $g \ge 1$ on $[7/5, 8/5] \subset [1, 2]$. Each of the three quadratic forms $\sum \alpha_i (\xi_i - b_i)^2$ has variance $2\sum \alpha_i^2 + 4\sum \alpha_i^2 b_i^2 = O_L(K^{-3}) r^4$, so Chebyshev's inequality shows that violating any of the three inequalities under $\nu(P, h)$ has probability $O_L(K^{-3}) = o(1/v)$. Because the untilting factor $e^{(Q_P - R)/2} \le 1$ on $\{Q_P < R\}$ has mean $\sim 2/(v\sqrt{2\pi})$, the lower inclusion $G_r \subset B_D(0, r)$ of \eqref{eq:two_alt} gives $\gamma(h + G_r)/\gamma\{Q_P(u - h) < R(K)\} \to 1$.
+
+Finally, we bound the second alternative $\{U_{\theta r}(u - h) \le B_0 r^2\}$ in \eqref{eq:two_alt}. Since $P^+(wK) = (wK)^{a+2} W g(q/(wK)) = w^{a+2} K^{a+2} W g(q/K(\theta r))$ satisfies $Q_{P^+(wK)}(z) = w^{a+2} K^3 U_{\theta r}(z)/r^2$, exponential Markov gives
+\[
+\gamma\bigl\{U_{\theta r}(u - h) \le B_0 r^2\bigr\} \le \exp\!\left(\frac{B_0 w^{a+2} K^3}{2}\right) Z\bigl(P^+(wK), h\bigr).
+\]
+By exact Gaussian completion of squares, with $H_i^+ := P^+(wK)_i(A_i + P^+(wK)_i)^{-1} \ge 0$,
+\[
+Z\bigl(P^+(wK), h\bigr) = \det\bigl(1 + C P^+(wK)\bigr)^{-1/2} \exp\!\left(-\frac{1}{2}\sum A_i H_i^+ h_i^2\right) \le \det\bigl(1 + C P^+(wK)\bigr)^{-1/2}.
+\]
+Dividing by \eqref{eq:free_shell} and taking $2 K^{-3}\log(\cdot)$, the $O(1)$ shift $-\frac{1}{2}\langle h, Ah\rangle$ and $\log v = O(\log K)$ vanish, leaving by \eqref{eq:det_limits} and $|R(K)|/K^3 \le C_0$:
+\[
+2 K^{-3}\log \frac{\gamma\{U_{\theta r}(u - h) \le B_0 r^2\}}{\gamma\{Q_P(u - h) < R(K)\}}
+\le B_0 w^{a+2} + C_0 - (w^3 - 1)D_L + N_L + o(1).
+\]
+Using $w^{a+2} \le 2$, $w^3 - 1 = (1 - C/L)^{-3d} - 1 \ge 3d C/L$, $D_L \ge c L/3$, $N_L \le 0$, and $d c C > 2(B_0 + C_0 + 2)$, the right-hand side is bounded above by $2 B_0 + C_0 - d c C + o(1) < 0$. Hence the second alternative is exponentially negligible compared to $\gamma\{Q_P(u - h) < R(K)\}$. Combining this with \eqref{eq:two_alt}, \eqref{eq:free_shell}, and $\log[Z(P, h)/Z(P, 0)] \to -\frac{1}{2}\langle h, A h\rangle$ proves \eqref{eq:free_OM}.
+
+\emph{Part~2.} Fix $h \in H^1$ and $T \in \R$. Let \leavevmode\phantomsection\label{nt:GrT}$G_r(T)$ denote the event \eqref{eq:special_step} with tightened norm cap $\|z\|_W^2 < B_0 r^2/2$ and shifted threshold $Q_P(z) < R(K) + T$. Evaluating the shell density at $(T - 2y)/v$ multiplies the untilt factor by $e^{T/2}$, giving
+\begin{equation}\label{eq:thresh_inc}
+\lim_{r \downarrow 0} \frac{\gamma(h + G_r(T))}{\gamma(B_D(h, r))} = e^{T/2}.
+\end{equation}
+Now let $h$ be any trigonometric polynomial and fix any neighborhood of $h$ in $H^{-\sigma}$. Given arbitrarily large $T > 0$ and small $r > 0$, choose a single real unit-$L^2$ axial wave $e$ with $q/K \in (10, 11)$ (where $\varphi = 1$ and $g = 0$), and set \leavevmode\phantomsection\label{nt:vrshift}$v_r = \sqrt{T/b(K)}\,e/q$, so that $Q_P(v_r) = -T$ identically and $\|v_r\|_W/r = O_T(K^{-3/2})$. For every $z \in G_r(T)$, averaging the parallelogram identity gives $\frac{1}{2}[Q_P(z + v_r) + Q_P(z - v_r)] = Q_P(z) + Q_P(v_r) < R(K)$, so at least one of $z + v_r$ or $z - v_r$ satisfies $Q_P < R(K)$, while $U_r, U_r^\chi$ are unchanged and the tightened norm cap accommodates $\pm v_r$. Hence, for all sufficiently small $r$,
+\begin{equation}\label{eq:two_sign_union}
+h + G_r(T) \subset B_D(h + v_r, r) \cup B_D(h - v_r, r).
+\end{equation}
+Thus at least one of $h \pm v_r$ (both lying inside the chosen neighborhood of $h$) has ratio to $B_D(0, r)$ at least $\frac{1}{2} e^{T/2} \lim \gamma(B_D(h, r))/\gamma(B_D(0, r))$, which exceeds any prescribed integer $j$ for $T$ large.
+
+For each pair of positive integers $(j, \ell)$, the set \leavevmode\phantomsection\label{nt:Ujl}$\mathcal{U}_{j,\ell} = \bigcup_{0 < r < 1/\ell}\{z : \gamma(B_D(z, r))/\gamma(B_D(0, r)) > j\}$ is open by Fatou's lemma and metric continuity, and dense by \eqref{eq:two_sign_union} and density of trigonometric polynomials. Conversely, the set \leavevmode\phantomsection\label{nt:Vjl}$\mathcal{V}_{j,\ell} = \bigcup_{0 < r < 1/\ell}\{z : \gamma(\overline{B}_D(z, r))/\gamma(B_D(0, r)) < 1/j\}$ is open by reverse Fatou and dense because adding high-frequency axial waves of vanishing $H^{-\sigma}$ norm and diverging $H^1$ norm produces polynomials with arbitrarily large action (and closed balls have the same leading ratio as open balls). Because $(H^{-\sigma}, D)$ is complete by \eqref{eq:bilip}, the Baire category theorem yields a dense $G_\delta$ intersection $\bigcap_{j,\ell}(\mathcal{U}_{j,\ell} \cap \mathcal{V}_{j,\ell})$ satisfying \eqref{eq:rough_osc}, and \eqref{eq:free_OM} excludes $H^1$ from this residual set.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_two_sign_rough_oscillation.pdf}
+\caption{\textbf{Pointwise two-sign union covering vs single-sign failures (\Cref{thm:free_and_rough}).} (a)~Scatter of $(Q_P(z+v_r)-R,\; Q_P(z-v_r)-R)$ over $400$ draws at $K = 70$: zero points enter the forbidden first quadrant, verifying \eqref{eq:two_sign_union}. (b)~Across $1{,}200$ trials ($K \in \{20, 70, 500\}$), the two-sign union covers $1{,}200/1{,}200$ cases while fixing $+v_r$ or $-v_r$ alone fails $512$ and $464$ times respectively.}
+\label{fig:twosign}
+\end{figure}
+
+\section{Numerical and Exact Checks}\label{sec:numerics}
+
+Selected deterministic identities, exact rational inequalities, $120$-digit \texttt{python-flint} ARB ball-arithmetic evaluations, dual quadratures, 3D dyadic lattice modular cubic checks, a $240$-digit ARB scalar model of the transition margin (evaluated at fixed hard-coded parameters $b = 0.00045$ and $A = -480{,}000$), Gamma shell Fourier inversions, and two-sign union trials are checked numerically in instances by the standalone script \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} (running in $2.8\,\mathrm{s}$ single-threaded) and recorded in \texttt{data/\allowbreak verification\_\allowbreak summary.json} (\Cref{tab:l16_verify} and \Cref{fig:l16_dash}). These finite numerical checks test explicit instances and scalar models; they do not simulate continuum $\Phi^4_3$ field samples, and the $240$-digit scalar margin check does not compute $b(K)$, $R(K)$, or $M_r$ directly.
+
+\begin{table}[tbp]
+\centering
+\caption{Summary of exact-rational, $120$-digit ARB, dual-quadrature, lattice, and scalar-model instance checks.}
+\label{tab:l16_verify}
+{\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+Module / Statement & Instances checked & Measured accuracy / outcome \\
+\midrule
+Module~1 (\Cref{thm:nonconvex_obstruction}) & $120$-digit ARB: $a=2$ ($L_2=4, D_2=2^{1/3}$) and $a=4$ sextic ($L_4=9/4, D_4=3/2$) & Max ARB err $1.17 \times 10^{-117}$ \\
+Module~1 (\Cref{thm:nonconvex_obstruction}) & $13$-point quadrature $a \in [1.05, 16]$; exact rational $D > 1.2606$ ($H^{-1}$) & Homog.\ err $7.66 \times 10^{-15}$; exact PASS \\
+Module~2 (\Cref{thm:signed_profile}) & $12$ dual-quadrature calibrations ($a \in [1.05, 8], L \in \{1, 40, 150\}$) & Trace res.\ $5.56 \times 10^{-15}$; ent.\ $7.80 \times 10^{-10}$ \\
+Module~2 (\Cref{thm:signed_profile}) & $12$ 3D dyadic lattices ($n = 8, 16, 32$; full \& slice; $a = 2, 4$) & Cubic err $2.22 \times 10^{-16}$; det.\ $3.64 \times 10^{-12}$ \\
+Module~2 (\Cref{thm:metric_construction}) & Exact rational $L$ bounds ($a \in \{2,3,4,8,16\}$); $240$-digit ARB scalar margin model ($b=0.00045, A=-480{,}000$, $\delta \ge 10^{-150}$) & Exact $L$ PASS; scalar model $36/36 < 0$ with / $36/36 > 0$ without drop \\
+Module~3 (\Cref{thm:free_and_rough}) & $15$ signed Gamma shell inversions; $9$ threshold-increment checks; $1{,}200$ two-sign trials & Shell err $3.80 \times 10^{-13}$; $1{,}200/1{,}200$ union \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_verification_dashboard.pdf}
+\caption{\textbf{Numerical and exact check dashboard (\Cref{sec:numerics}).} (a)~Measured precision ($-\log_{10}\text{error}$) across $120$-digit ARB, quadrature, 3D lattice, and Fourier-inversion checks. (b)~240-digit ARB scalar transition-margin model (fixed hard-coded $b = 0.00045$, $A = -480{,}000$, $\delta$ down to $10^{-150}$, illustrating the drop-versus-drift sign change without computing $b(K)$, $R(K)$, or $M_r$): $36/36$ instances are negative with the transition drop and $36/36$ are positive without it.}
+\label{fig:l16_dash}
+\end{figure}
+
+\section{Open Problems}\label{sec:open}
+
+Four natural open problems remain beyond the unconditional results proved here:
+\begin{enumerate}
+\item \textbf{Optimal bi-Lipschitz distortion:} \Cref{thm:nonconvex_obstruction} forces $D > 1.2606$ in $H^{-1}$ and $D > 3/2$ in $H^{-2}$ for zero-deficit neighborhood families under $\gamma$, while the explicit existence bound \eqref{eq:explicit_L} yields $D \le \sqrt{B_0} e^{L/2}$ with $L = 10^{37}$ ($H^{-1}$, $e^{L/2} \approx e^{5 \times 10^{36}}$). What is the infimal bi-Lipschitz distortion $D_*(\sigma)$ of a translation-invariant metric on $H^{-\sigma}(\T^3)$ achieving calibrated cancellation and action recovery?
+\item \textbf{Infinite-action extension outside $H^1$:} By \Cref{thm:free_and_rough}(2), our metric $D$ fails to send $\gamma(B_D(z, r))/\gamma(B_D(0, r)) \to 0$ on a dense $G_\delta$ subset outside $H^1$. Does there exist a different translation-invariant metric comparable to $H^{-\sigma}$ that simultaneously recovers the action on $H^1$ and assigns infinite action ($\lim_{r\downarrow 0} \gamma(B_d(z, r))/\gamma(B_d(0, r)) = 0$) to every $z \notin H^1$?
+\item \textbf{Fixed-law interacting $\Phi^4_3$ transfer:} Can paracontrolled, variational, or Polchinski renormalization $\Phi^4_3$ bounds \cite{GubinelliHofmanova21,BarashkovGubinelli20,BauerschmidtDagallier24} establish the non-Gaussian coarse-to-continuum tilt, covariance, and hard-shell transfer estimates needed to prove that the exact calibrated metric $D$ of \Cref{thm:metric_construction} recovers the full interacting action $S_{m - \ell_0}(h)$ for the fixed limiting $\Phi^4_3$ measure $\mu$ (and that bounded $\mu$-ratios force \eqref{eq:zero_deficit} and hence $D > 1.2606$)?
+\item \textbf{Center-dependent and H\"older metrics:} Does \Cref{thm:nonconvex_obstruction} extend to metrics comparable to Besov/H\"older norms $\mathcal{C}^{-1/2-\kappa}(\T^3)$, or can center-dependent (non-translation-invariant) metrics recover the action with distortion arbitrarily close to~$1$?
+\end{enumerate}
+
+\section*{Data and Code Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the standalone exact-rational, $120$- and $240$-digit \texttt{python-flint} ARB, dual-quadrature, 3D lattice, and eight-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are available at the public companion repository \url{https://github.com/yspennstate/onsager-machlup-phi43-finite-distortion-metric}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+{\sloppy
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+An OpenAI Codex agent (OpenAI, Codex CLI, \mbox{\texttt{gpt-6.3-astra}}, \mbox{December~2026}) drafted the initial proofs, exact analytic derivations, and finite check scripts for \Cref{thm:nonconvex_obstruction,thm:signed_profile,thm:metric_construction,thm:free_and_rough} and \Cref{prop:transition_refutation}. A Gemini agent (Google, Antigravity, \mbox{\texttt{gemini-4-neon-xhigh}}, \mbox{December~2026}) wrote and executed the standalone exact-rational, quadrature, lattice, and $120$/$240$-digit \texttt{python-flint} ARB script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) producing all eight vector figures, verified all $27$ external bibliographic records via live OpenAlex DOI, Crossref, and Zenodo queries (alongside the $3$ Math Brain and Brain Framework references), and prepared the LaTeX manuscript and linked notation table. A separate Claude agent (Anthropic, \mbox{\texttt{claude-sonnet-5-6}}, \mbox{December~2026}) checked the initial and revised manuscript and proofs by hand as a non-author reader, checked the Gasteratos--Selk citation, and reran \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+\par}
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Agapiou18}
+S.~Agapiou, M.~Burger, M.~Dashti, and T.~Helin,
+\emph{Sparsity-promoting and edge-preserving maximum a posteriori estimators in non-parametric Bayesian inverse problems},
+Inverse Problems \textbf{34} (2018), no.~4, 045002.
+\url{https://doi.org/10.1088/1361-6420/aaacac}
+
+\bibitem{Ayanbayev22}
+B.~Ayanbayev, I.~Klebanov, H.~C.~Lie, and T.~J.~Sullivan,
+\emph{$\Gamma$-convergence of Onsager--Machlup functionals: II.~Infinite product measures on Banach spaces},
+Inverse Problems \textbf{38} (2022), no.~2, 025006.
+\url{https://doi.org/10.1088/1361-6420/ac3f82}
+
+\bibitem{BakryEmery85}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+in \emph{S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Mathematics, Springer (1985), pp.~177--206.
+\url{https://doi.org/10.1007/bfb0075847}
+
+\bibitem{BarashkovGubinelli20}
+N.~Barashkov and M.~Gubinelli,
+\emph{A variational method for $\Phi^4_3$},
+Duke Mathematical Journal \textbf{169} (2020), no.~17, 3339--3415.
+\url{https://doi.org/10.1215/00127094-2020-0029}
+
+\bibitem{BauerschmidtDagallier24}
+R.~Bauerschmidt and B.~Dagallier,
+\emph{Log-Sobolev inequality for the $\varphi^4_2$ and $\varphi^4_3$ measures},
+Communications on Pure and Applied Mathematics \textbf{77} (2024), no.~5, 2579--2612.
+\url{https://doi.org/10.1002/cpa.22173}
+
+\bibitem{Bogachev98}
+V.~I.~Bogachev,
+\emph{Gaussian Measures},
+Mathematical Surveys and Monographs \textbf{62}, American Mathematical Society (1998).
+\url{https://doi.org/10.1090/surv/062}
+
+\bibitem{Borell75}
+C.~Borell,
+\emph{The Brunn--Minkowski inequality in Gauss space},
+Inventiones Mathematicae \textbf{30} (1975), no.~2, 207--216.
+\url{https://doi.org/10.1007/bf01425510}
+
+\bibitem{BrydgesFrohlichSokal83}
+D.~C.~Brydges, J.~Fr\"ohlich, and A.~D.~Sokal,
+\emph{A new proof of the existence and nontriviality of the continuum $\phi^4_2$ and $\phi^4_3$ quantum field theories},
+Communications in Mathematical Physics \textbf{91} (1983), no.~2, 141--186.
+\url{https://doi.org/10.1007/bf01211157}
+
+\bibitem{CatellierChouk18}
+R.~Catellier and K.~Chouk,
+\emph{Paracontrolled distributions and the $3$-dimensional stochastic quantization equation},
+Annals of Probability \textbf{46} (2018), no.~5, 2621--2679.
+\url{https://doi.org/10.1214/17-aop1235}
+
+\bibitem{Dashti13}
+M.~Dashti, K.~J.~H.~Law, A.~M.~Stuart, and J.~Voss,
+\emph{MAP estimators and their consistency in Bayesian nonparametric inverse problems},
+Inverse Problems \textbf{29} (2013), no.~9, 095017.
+\url{https://doi.org/10.1088/0266-5611/29/9/095017}
+
+\bibitem{DemboZeitouni91}
+A.~Dembo and O.~Zeitouni,
+\emph{Onsager--Machlup functionals and maximum a posteriori estimation for a class of non-Gaussian random fields},
+Journal of Multivariate Analysis \textbf{36} (1991), no.~2, 243--262.
+\url{https://doi.org/10.1016/0047-259x(91)90060-f}
+
+\bibitem{DurrBach78}
+D.~D\"urr and A.~Bach,
+\emph{The Onsager--Machlup function as Lagrangian for the most probable path of a diffusion process},
+Communications in Mathematical Physics \textbf{60} (1978), no.~2, 153--170.
+\url{https://doi.org/10.1007/bf01609446}
+
+\bibitem{GasteratosSelk26}
+I.~Gasteratos and Z.~Selk,
+\emph{On the Onsager--Machlup functional of the $\Phi^4$-measure},
+Journal of Statistical Physics \textbf{193} (2026), no.~4, 45.
+\url{https://doi.org/10.1007/s10955-026-03602-5}
+
+\bibitem{GlimmJaffe73}
+J.~Glimm and A.~Jaffe,
+\emph{Positivity of the $\phi^4_3$ Hamiltonian},
+Fortschritte der Physik \textbf{21} (1973), no.~7, 327--376.
+\url{https://doi.org/10.1002/prop.19730210702}
+
+\bibitem{GlimmJaffe87}
+J.~Glimm and A.~Jaffe,
+\emph{Quantum Physics: A Functional Integral Point of View},
+2nd ed., Springer (1987).
+\url{https://doi.org/10.1007/978-1-4612-4728-9}
+
+\bibitem{Gross75}
+L.~Gross,
+\emph{Logarithmic Sobolev inequalities},
+American Journal of Mathematics \textbf{97} (1975), no.~4, 1061--1083.
+\url{https://doi.org/10.2307/2373688}
+
+\bibitem{GubinelliHofmanova21}
+M.~Gubinelli and M.~Hofmanov\'a,
+\emph{A PDE construction of the Euclidean $\Phi^4_3$ quantum field theory},
+Communications in Mathematical Physics \textbf{384} (2021), no.~1, 1--75.
+\url{https://doi.org/10.1007/s00220-021-04022-0}
+
+\bibitem{Hairer14}
+M.~Hairer,
+\emph{A theory of regularity structures},
+Inventiones Mathematicae \textbf{198} (2014), no.~2, 269--504.
+\url{https://doi.org/10.1007/s00222-014-0505-4}
+
+\bibitem{HairerMatetski18}
+M.~Hairer and K.~Matetski,
+\emph{Discretisations of rough stochastic PDEs},
+Annals of Probability \textbf{46} (2018), no.~3, 1651--1709.
+\url{https://doi.org/10.1214/17-aop1212}
+
+\bibitem{HelinBurger15}
+T.~Helin and M.~Burger,
+\emph{Maximum a posteriori probability estimates in infinite-dimensional Bayesian inverse problems},
+Inverse Problems \textbf{31} (2015), no.~8, 085009.
+\url{https://doi.org/10.1088/0266-5611/31/8/085009}
+
+\bibitem{Ledoux01}
+M.~Ledoux,
+\emph{The Concentration of Measure Phenomenon},
+Mathematical Surveys and Monographs \textbf{89}, American Mathematical Society (2001).
+\url{https://doi.org/10.1090/surv/089}
+
+\bibitem{LiShao01}
+W.~V.~Li and Q.-M.~Shao,
+\emph{Gaussian processes: inequalities, small ball probabilities and applications},
+in \emph{Stochastic Processes: Theory and Methods}, Handbook of Statistics \textbf{19}, Elsevier (2001), pp.~533--597.
+\url{https://doi.org/10.1016/s0169-7161(01)19019-x}
+
+\bibitem{MourratWeber17}
+J.-C.~Mourrat and H.~Weber,
+\emph{The dynamic $\Phi^4_3$ model comes down from infinity},
+Communications in Mathematical Physics \textbf{356} (2017), no.~3, 673--753.
+\url{https://doi.org/10.1007/s00220-017-2997-4}
+
+\bibitem{OnsagerMachlup53}
+L.~Onsager and S.~Machlup,
+\emph{Fluctuations and irreversible processes},
+Physical Review \textbf{91} (1953), no.~6, 1505--1512.
+\url{https://doi.org/10.1103/physrev.91.1505}
+
+\bibitem{Shmalo26Phi4TV}
+Y.~Shmalo,
+\emph{Short-time smoothing for the stochastic quantisation of $\Phi^4_3$ on the torus},
+Zenodo (2026).
+\url{https://doi.org/10.5281/zenodo.25694222}
+
+\bibitem{TakahashiWatanabe81}
+Y.~Takahashi and S.~Watanabe,
+\emph{The probability functionals (Onsager--Machlup functions) of diffusion processes},
+in \emph{Stochastic Integrals}, Lecture Notes in Mathematics \textbf{851}, Springer (1981), pp.~433--463.
+\url{https://doi.org/10.1007/bfb0088735}
+
+\bibitem{ZhuZhu18}
+R.~Zhu and X.~Zhu,
+\emph{Lattice approximation to the dynamical $\Phi^4_3$ model},
+Annals of Probability \textbf{46} (2018), no.~1, 397--455.
+\url{https://doi.org/10.1214/17-aop1188}
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$\T^3$ & Unit three-torus $(\R/\Z)^3$ of volume~$1$ & \cref{sec:setup} & \hyperref[nt:T3]{p.~\pageref*{nt:T3}} \\[3pt]
+$q$ & Fourier momentum magnitude $2\pi|k|$ ($k \in \Z^3$) & \cref{sec:setup} & \hyperref[nt:qmom]{p.~\pageref*{nt:qmom}} \\[3pt]
+$c$ & Continuum 3D torus radial density constant $1/(2\pi^2)$ & \cref{sec:setup} & \hyperref[nt:ctorus]{p.~\pageref*{nt:ctorus}} \\[3pt]
+$\sigma$ & Sobolev regularity parameter ($\sigma > 1/2$) & \cref{sec:setup} & \hyperref[nt:sigreg]{p.~\pageref*{nt:sigreg}} \\[3pt]
+$a$ & Doubled Sobolev exponent $2\sigma > 1$ & \cref{sec:setup} & \hyperref[nt:aexp]{p.~\pageref*{nt:aexp}} \\[3pt]
+$d$ & Radius-to-momentum scaling exponent $2/(a - 1)$ & \cref{sec:setup} & \hyperref[nt:dscale]{p.~\pageref*{nt:dscale}} \\[3pt]
+$W$ & Diagonal Sobolev weight $q^{-a}$ off zero & \cref{sec:setup} & \hyperref[nt:Wdiag]{p.~\pageref*{nt:Wdiag}} \\[3pt]
+$\|u\|_W$ & Weighted $H^{-\sigma}$ Sobolev norm $(\sum W_i u_i^2)^{1/2}$ & \cref{sec:setup} & \hyperref[nt:Wnorm]{p.~\pageref*{nt:Wnorm}} \\[3pt]
+$B_r$ & Open Sobolev ball $\{z : \|z\|_W < r\}$ & \cref{sec:setup} & \hyperref[nt:Brball]{p.~\pageref*{nt:Brball}} \\[3pt]
+$A$ & Free precision operator ($1-\Delta$ full, $-\Delta$ mean-zero) & \cref{sec:setup} & \hyperref[nt:Aop]{p.~\pageref*{nt:Aop}} \\[3pt]
+$C$ & Free Gaussian covariance operator $A^{-1}$ & \cref{sec:setup} & \hyperref[nt:Cop]{p.~\pageref*{nt:Cop}} \\[3pt]
+$T(U,V,Z)$ & Cubic Fourier convolution $\sum_{i+j+k=0} U_i V_j Z_k$ & \cref{sec:setup} & \hyperref[nt:Ttriple]{p.~\pageref*{nt:Ttriple}} \\[3pt]
+$\lambda$ & Quartic $\Phi^4_3$ coupling constant ($\lambda > 0$) & \cref{sec:setup} & \hyperref[nt:lamc]{p.~\pageref*{nt:lamc}} \\[3pt]
+$m$ & Finite quadratic mass adjustment ($m \in \R$) & \cref{sec:setup} & \hyperref[nt:mfin]{p.~\pageref*{nt:mfin}} \\[3pt]
+$S_m(h)$ & Euclidean $\Phi^4_3$ action $\frac{1}{2}\langle h, Ah\rangle + \frac{\lambda}{4}\int h^4 + \frac{m}{2}\int h^2$ & \cref{sec:setup} & \hyperref[eq:action_Sm]{Eq.~(\ref*{eq:action_Sm})} \\[3pt]
+$\gamma$ & Centered Gaussian free field of covariance $C = A^{-1}$ & \cref{sec:setup} & \hyperref[nt:gammafree]{p.~\pageref*{nt:gammafree}} \\[3pt]
+$\mu$ & Weak limit in $H^{-\sigma}$ of dyadic $\Phi^4_3$ laws \eqref{eq:phi43_lattice} & \cref{sec:setup} & \hyperref[nt:muint]{p.~\pageref*{nt:muint}} \\[3pt]
+$s_*$ & Minimum of $x^2 + x^{-a}$ over $x > 0$ & \cref{sec:obstruction} & \hyperref[nt:sstar]{p.~\pageref*{nt:sstar}} \\[3pt]
+$D_s(x)$ & Tilted precision symbol $x^2 + x^{-a} - s$ & \cref{sec:obstruction} & \hyperref[nt:Dsx]{p.~\pageref*{nt:Dsx}} \\[3pt]
+$J_s$ & Constrained norm-trace integral \eqref{eq:JYF_def} & \cref{sec:obstruction} & \hyperref[eq:JYF_def]{Eq.~(\ref*{eq:JYF_def})} \\[3pt]
+$Y_s$ & Constrained renormalized-square integral \eqref{eq:JYF_def} & \cref{sec:obstruction} & \hyperref[eq:JYF_def]{Eq.~(\ref*{eq:JYF_def})} \\[3pt]
+$F_s$ & Constrained log-determinant integral \eqref{eq:JYF_def} & \cref{sec:obstruction} & \hyperref[eq:JYF_def]{Eq.~(\ref*{eq:JYF_def})} \\[3pt]
+$I_s$ & Legendre rate function $F_s - \frac{1}{2}J_s + \frac{1}{2}s Y_s$ & \cref{sec:obstruction} & \hyperref[nt:Israte]{p.~\pageref*{nt:Israte}} \\[3pt]
+$s_0$ & Unique root in $(0, s_*)$ solving $Y_{s_0} = 0$ & \cref{sec:obstruction} & \hyperref[nt:s0root]{p.~\pageref*{nt:s0root}} \\[3pt]
+$L_a$ & Constrained small-ball log-cost factor $(J_{s_0}/J_0)^{(a+2)/(a-1)}$ & \cref{sec:obstruction} & \hyperref[nt:La_mult]{p.~\pageref*{nt:La_mult}} \\[3pt]
+$D_a$ & Base nonconvex distortion threshold $(J_{s_0}/J_0)^{(a+2)/6}$ & \cref{sec:obstruction} & \hyperref[nt:Da_dist]{p.~\pageref*{nt:Da_dist}} \\[3pt]
+$V$ & Renormalized integrated square $\lim_N \sum_{0<q_i\le N}(u_i^2 - C_i)$ & \cref{sec:obstruction} & \hyperref[nt:Vren]{p.~\pageref*{nt:Vren}} \\[3pt]
+$E_r$ & Increasing family of Borel neighborhoods of $0$ & \cref{sec:obstruction} & \hyperref[nt:Erset]{p.~\pageref*{nt:Erset}} \\[3pt]
+$D$ & Bi-Lipschitz distortion factor $(c_2/c_1)^{1/\alpha}$ & \cref{sec:obstruction} & \hyperref[nt:Ddist]{p.~\pageref*{nt:Ddist}} \\[3pt]
+$V_*$ & Maximum variance ratio $\sup_{x>0} x^{-a}/D_{s_0}(x)$ & \cref{sec:obstruction} & \hyperref[nt:Vstar]{p.~\pageref*{nt:Vstar}} \\[3pt]
+$G_R$ & Tail Gaussian cost-saving integral above $R$ & \cref{sec:obstruction} & \hyperref[nt:GRcost]{p.~\pageref*{nt:GRcost}} \\[3pt]
+$d_R$ & Tail $W$-displacement norm above $R$ & \cref{sec:obstruction} & \hyperref[nt:dRdisp]{p.~\pageref*{nt:dRdisp}} \\[3pt]
+$\mathbb{Q}_{s, M}$ & Band-tilted Gaussian law on $0 < q \le MK$ & \cref{sec:obstruction} & \hyperref[nt:QsM]{p.~\pageref*{nt:QsM}} \\[3pt]
+$\eta$ & Negative-band depth cap $10^{-3}$ & \cref{sec:calibration} & \hyperref[nt:etadepth]{p.~\pageref*{nt:etadepth}} \\[3pt]
+$L$ & Low-frequency transition exponent ($L \ge 1$) & \cref{sec:calibration} & \hyperref[nt:Ltrans]{p.~\pageref*{nt:Ltrans}} \\[3pt]
+$K(r)$ & Momentum scale $r^{-d}$ ($r^2 = K^{1-a}$) & \cref{sec:calibration} & \hyperref[nt:Kscale]{p.~\pageref*{nt:Kscale}} \\[3pt]
+$g(x)$ & Positive plateau-transition profile $\zeta(x)e^{L\psi(x)}$ & \cref{sec:calibration} & \hyperref[eq:signed_profile]{Eq.~(\ref*{eq:signed_profile})} \\[3pt]
+$f_b(x)$ & Signed radial multiplier $g(x) - b x^{a+2}\varphi(x)$ & \cref{sec:calibration} & \hyperref[eq:signed_profile]{Eq.~(\ref*{eq:signed_profile})} \\[3pt]
+$P(K, b)$ & Calibrated signed Fourier multiplier $K^{a+2} W f_b(q/K)$ & \cref{sec:calibration} & \hyperref[nt:Pmult]{p.~\pageref*{nt:Pmult}} \\[3pt]
+$P^+(K)$ & Positive low-frequency multiplier $K^{a+2} W g(q/K)$ & \cref{sec:calibration} & \hyperref[nt:Pplus]{p.~\pageref*{nt:Pplus}} \\[3pt]
+$G$ & Perturbed continuum Green operator $(A + P)^{-1}$ & \cref{sec:calibration} & \hyperref[nt:Gop]{p.~\pageref*{nt:Gop}} \\[3pt]
+$H$ & Normalized signed operator $P G$ & \cref{sec:calibration} & \hyperref[nt:Hop]{p.~\pageref*{nt:Hop}} \\[3pt]
+$\Gamma(K, b)$ & Perturbed trace difference $\tr(C - G)$ & \cref{sec:calibration} & \hyperref[nt:GammaTr]{p.~\pageref*{nt:GammaTr}} \\[3pt]
+$\Delta T(K, b)$ & Factored cubic convolution difference $T(C) - T(G)$ & \cref{sec:calibration} & \hyperref[nt:DeltaT]{p.~\pageref*{nt:DeltaT}} \\[3pt]
+$R(K, b)$ & Signed hard-shell threshold $\tr\,H$ & \cref{sec:calibration} & \hyperref[nt:RKthr]{p.~\pageref*{nt:RKthr}} \\[3pt]
+$D_L$ & Normalized positive log-determinant integral \eqref{eq:DL_NL} & \cref{sec:calibration} & \hyperref[eq:DL_NL]{Eq.~(\ref*{eq:DL_NL})} \\[3pt]
+$N_L$ & Normalized negative-band log-determinant \eqref{eq:DL_NL} & \cref{sec:calibration} & \hyperref[eq:DL_NL]{Eq.~(\ref*{eq:DL_NL})} \\[3pt]
+$Q_U(z)$ & Quadratic form $\langle z, U z\rangle$ & \cref{sec:calibration} & \hyperref[nt:QUform]{p.~\pageref*{nt:QUform}} \\[3pt]
+$Z(U, h)$ & Free-field tilted partition function $\int e^{-Q_U(u-h)/2}\,d\gamma$ & \cref{sec:calibration} & \hyperref[nt:ZUh]{p.~\pageref*{nt:ZUh}} \\[3pt]
+$\ell_0$ & Calibration shift prescribing recovered mass $m - \ell_0$ & \cref{sec:calibration} & \hyperref[nt:ell0]{p.~\pageref*{nt:ell0}} \\[3pt]
+$\beta$ & Effective coarse-grid quadratic mass shift $-s + 6\lambda^2 T(G_n(s))$ & \cref{sec:calibration} & \hyperref[nt:betaeff]{p.~\pageref*{nt:betaeff}} \\[3pt]
+$B_0$ & Explicit upper typicality constant $10 + d \ge 1$ & \cref{sec:metric} & \hyperref[nt:B0const]{p.~\pageref*{nt:B0const}} \\[3pt]
+$j_0$ & Explicit lower transition-window constant $(2000 \cdot 2^{a+2})^{-1}$ & \cref{sec:metric} & \hyperref[nt:j0const]{p.~\pageref*{nt:j0const}} \\[3pt]
+$U_r(z)$ & Scaled positive low-frequency form $\sum W_i g(q_i/K) z_i^2$ & \cref{sec:metric} & \hyperref[nt:Urform]{p.~\pageref*{nt:Urform}} \\[3pt]
+$U_r^\chi(z)$ & Scaled moving-transition form $\sum W_i \chi(q_i/K) g(q_i/K) z_i^2$ & \cref{sec:metric} & \hyperref[nt:Urchi]{p.~\pageref*{nt:Urchi}} \\[3pt]
+$M_r(z)$ & Scaled signed form $\sum W_i f_{b(K)}(q_i/K) z_i^2$ & \cref{sec:metric} & \hyperref[nt:Mrform]{p.~\pageref*{nt:Mrform}} \\[3pt]
+$A_r$ & Normalized signed hard-shell threshold $R(K)/K^3$ & \cref{sec:metric} & \hyperref[nt:Arthr]{p.~\pageref*{nt:Arthr}} \\[3pt]
+$D(x, y)$ & Complete translation-invariant infimum-price metric & \cref{sec:metric} & \hyperref[nt:Dmetric]{p.~\pageref*{nt:Dmetric}} \\[3pt]
+$B_D(h, r)$ & Open metric ball $\{z : D(z, h) < r\}$ & \cref{sec:metric} & \hyperref[nt:BDball]{p.~\pageref*{nt:BDball}} \\[3pt]
+$G_r$ & Open special-step set \eqref{eq:special_step} at scale $t = r$ & \cref{sec:metric} & \hyperref[nt:Grset]{p.~\pageref*{nt:Grset}} \\[3pt]
+$\theta$ & Dominant-step radius threshold $1 - C/L$ & \cref{sec:metric} & \hyperref[nt:thetar]{p.~\pageref*{nt:thetar}} \\[3pt]
+$w$ & Rescaled momentum ratio $\theta^{-d}$ & \cref{sec:metric} & \hyperref[nt:wscale]{p.~\pageref*{nt:wscale}} \\[3pt]
+$v$ & Hard-shell standard deviation $(2\tr\,H^2)^{1/2} \asymp K^{3/2}$ & \cref{sec:rough} & \hyperref[nt:vstd]{p.~\pageref*{nt:vstd}} \\[3pt]
+$G_r(T)$ & Shifted hard-shell event with threshold $R(K) + T$ & \cref{sec:rough} & \hyperref[nt:GrT]{p.~\pageref*{nt:GrT}} \\[3pt]
+$v_r$ & Single axial-mode perturbation $\sqrt{T/b(K)}\,e/q$ & \cref{sec:rough} & \hyperref[nt:vrshift]{p.~\pageref*{nt:vrshift}} \\[3pt]
+$\mathcal{U}_{j,\ell}$ & Open dense set of centers with ratio $> j$ at $r < 1/\ell$ & \cref{sec:rough} & \hyperref[nt:Ujl]{p.~\pageref*{nt:Ujl}} \\[3pt]
+$\mathcal{V}_{j,\ell}$ & Open dense set of centers with ratio $< 1/j$ at $r < 1/\ell$ & \cref{sec:rough} & \hyperref[nt:Vjl]{p.~\pageref*{nt:Vjl}} \\
+\end{longtable}
+}
+
+\end{document}
