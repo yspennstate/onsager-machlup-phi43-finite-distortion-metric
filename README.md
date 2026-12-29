@@ -1,5 +1,7 @@
 # Finite-Distortion Translation-Invariant Metrics for Three-Dimensional $\Phi^4_3$ Calibration: Constrained Obstructions and Gaussian Action Recovery
 
+**Paper:** [PDF](onsager-machlup-phi43-finite-distortion-metric.pdf) · [Zenodo record](https://doi.org/10.5281/zenodo.25767247)
+
 **Author:** Yitzchak Shmalo (The Hebrew University of Jerusalem; Axia BRAG Research Partnership)
 
 ## Overview
